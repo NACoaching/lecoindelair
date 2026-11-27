@@ -25,8 +25,8 @@ export const SITE_CONFIG = {
   amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG || "lecoindelair-21",
   amazonMarketplace: "amazon.fr",
 
-  // SEO & Indexation Google Search Console (à compléter lors de la validation GSC)
-  googleVerification: "",
+  // SEO & Indexation Google Search Console
+  googleVerification: "_Y9Bo6Ps4hd2yb4euwSGlno6sMHjkSr2hFLQFdVqlrs",
 
   // Déclaration légale obligatoire Amazon
   affiliateDisclaimer:
