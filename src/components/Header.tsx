@@ -65,41 +65,37 @@ export default function Header() {
 
   const rayons = [
     { slug: "deshumidificateurs-air", name: "Déshumidificateurs", shortName: "Déshumidificateurs", icon: Droplets },
-    { slug: "diagnostic-humidite", name: "Mesure & Hygromètres", shortName: "Diagnostic", icon: Activity },
+    { slug: "diagnostic-humidite", name: "Mesure & Hygromètres", shortName: "Diagnostic & Mesure", icon: Activity },
     { slug: "sechage-linge-dressing", name: "Séchage Linge & Dressing", shortName: "Séchage Linge", icon: Wind },
     { slug: "anti-moisissures-traitement", name: "Anti-Moisissures & Murs", shortName: "Anti-Moisissures", icon: ShieldCheck },
     { slug: "purificateurs-air-spores", name: "Purificateurs & Spores HEPA", shortName: "Purificateurs HEPA", icon: Fan },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-xs text-[#0f172a]">
+    <header className="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur-md border-b-2 border-[#e2e8f0] shadow-xs text-[#0f172a]">
       {/* Main Top Header Bar */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 lg:gap-3">
+      <div className="max-w-[1380px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 lg:gap-3">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] py-1 pl-1.5 pr-3 text-white no-underline shrink-0 transition-all hover:brightness-110 shadow-sm border border-[#38bdf8]/40 group"
+          className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] py-1.5 pl-2.5 pr-4 text-white no-underline shrink-0 transition-all hover:brightness-105 shadow-md border border-[#38bdf8]/40 group"
           aria-label="Le Coin de l'Air"
         >
-          <div className="relative w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center transition-transform group-hover:scale-105 bg-white/20 rounded-full p-0.5 border border-white/30">
-            {/* Air / Shield / Droplet SVG */}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-white">
-              <path d="M12 2v6" />
-              <path d="m4.93 10.93 4.24 4.24" />
-              <path d="M2 18h6" />
-              <path d="M20 18h2" />
-              <path d="M19.07 10.93l-2.12 2.12" />
-              <circle cx="12" cy="18" r="4" />
+          <div className="relative w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center transition-transform group-hover:scale-105 bg-white/20 rounded-full p-1 border border-white/30">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-white">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+              <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+              <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
             </svg>
           </div>
-          <span className="titre text-sm sm:text-base font-bold leading-none tracking-tight text-white whitespace-nowrap">
+          <span className="titre text-base sm:text-lg font-bold leading-none tracking-tight text-white whitespace-nowrap">
             Le Coin <span className="text-[#bae6fd]">de l&apos;Air</span>
           </span>
         </Link>
 
         {/* Desktop Main Navigation Bar */}
         <nav aria-label="Rayons assainissement et air sain" className="hidden lg:block shrink-0">
-          <ul className="flex items-center gap-0.5 xl:gap-1 rounded-full bg-[#f1f5f9] p-0.5 border border-[#e2e8f0] shadow-inner">
+          <ul className="flex items-center gap-1 rounded-full bg-[#f1f5f9] p-1 border border-[#e2e8f0] shadow-inner">
             {rayons.map((rayon) => {
               const Icon = rayon.icon;
               const isActive = pathname === `/categorie/${rayon.slug}`;
@@ -107,14 +103,14 @@ export default function Header() {
                 <li key={rayon.slug}>
                   <Link
                     href={`/categorie/${rayon.slug}`}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1 text-xs font-bold no-underline transition-all ${
                       isActive
-                        ? "bg-[#0284c7] text-white shadow-xs"
-                        : "text-[#334155] hover:text-[#0284c7] hover:bg-white"
+                        ? "bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white shadow-xs"
+                        : "text-[#334155] hover:bg-white hover:text-[#0284c7]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{rayon.name}</span>
+                    <span>{rayon.shortName}</span>
                   </Link>
                 </li>
               );
@@ -128,12 +124,12 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9] border border-[#e2e8f0] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f1f5f9] border border-[#e2e8f0] text-[#334155] hover:bg-white hover:text-[#0284c7] hover:border-[#bae6fd] transition-all shadow-2xs text-xs font-semibold cursor-pointer shrink-0"
             aria-label="Rechercher un produit ou un guide"
           >
             <Search className="w-3.5 h-3.5 text-[#0284c7]" />
-            <span className="hidden sm:inline">Rechercher</span>
-            <kbd className="hidden md:inline-block text-[10px] bg-[#f8fafc] text-[#94a3b8] px-1.5 py-0.5 rounded border border-[#e2e8f0] font-mono">
+            <span className="hidden xl:inline">Rechercher...</span>
+            <kbd className="hidden 2xl:inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold text-[#64748b] bg-white border border-[#e2e8f0] rounded shadow-2xs leading-none">
               ⌘K
             </kbd>
           </button>
@@ -141,22 +137,23 @@ export default function Header() {
           {/* Interactive Quiz CTA */}
           <Link
             href="/trouver-mon-appareil"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white text-xs font-bold shadow-xs hover:brightness-105 active:scale-95 transition-all"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs shrink-0 ${
+              pathname === "/trouver-mon-appareil"
+                ? "bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white"
+                : "bg-sky-50 text-[#0369a1] border border-sky-200 hover:bg-sky-100"
+            }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#bae6fd]" />
-            <span>Quiz Diagnostic</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#0284c7] animate-pulse" />
+            <span className="hidden sm:inline">Quiz Diagnostic</span>
+            <span className="sm:hidden">Quiz</span>
           </Link>
 
           {/* Guides link */}
           <Link
             href="/guides"
-            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
-              pathname === "/guides"
-                ? "bg-[#0284c7] text-white shadow-xs"
-                : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f1f5f9]"
-            }`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-xs font-extrabold text-[#0369a1] hover:bg-[#bae6fd] transition-all shadow-sm border border-sky-300/40 shrink-0"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#0284c7]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#0369a1] shrink-0" />
             <span>Guides</span>
           </Link>
 
@@ -172,11 +169,11 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Sub-Navigation Bar (Horizontal Scrollable) */}
-      <div className="lg:hidden relative border-t border-[#e2e8f0] bg-[#f8fafc]">
+      {/* Mobile Horizontal Category Bar (Sub-header) */}
+      <div className="lg:hidden relative border-t border-[#e2e8f0] bg-[#f1f5f9]/90 backdrop-blur-xs">
         {/* Left Scroll Arrow */}
         {canScrollMobileLeft && (
-          <div className="absolute left-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/90 to-transparent pr-4 pl-1">
+          <div className="absolute left-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-r from-[#f1f5f9] via-[#f1f5f9]/90 to-transparent pr-4 pl-1">
             <button
               type="button"
               onClick={() => scrollMobileNav("left")}
@@ -188,12 +185,13 @@ export default function Header() {
           </div>
         )}
 
+        {/* Scrollable Container */}
         <div
           ref={mobileNavRef}
           onScroll={checkMobileScroll}
-          className="flex items-center gap-1.5 overflow-x-auto py-2 px-3 no-scrollbar scroll-smooth"
+          className="flex items-center gap-2 overflow-x-auto py-2 px-3 no-scrollbar scroll-smooth"
         >
-          <div className="flex items-center gap-1.5 shrink-0 pr-6">
+          <div className="flex items-center gap-1.5 shrink-0">
             <Link
               href="/guides"
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
@@ -215,11 +213,11 @@ export default function Header() {
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-[#0284c7] text-white shadow-xs"
-                      : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f1f5f9]"
+                      : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f8fafc]"
                   }`}
                 >
                   <Icon className="w-3 h-3 text-[#0284c7]" />
-                  <span>{rayon.name}</span>
+                  <span>{rayon.shortName}</span>
                 </Link>
               );
             })}
@@ -228,7 +226,7 @@ export default function Header() {
 
         {/* Right Scroll Arrow */}
         {canScrollMobileRight && (
-          <div className="absolute right-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-l from-[#f8fafc] via-[#f8fafc]/90 to-transparent pl-4 pr-1">
+          <div className="absolute right-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-l from-[#f1f5f9] via-[#f1f5f9]/90 to-transparent pl-4 pr-1">
             <button
               type="button"
               onClick={() => scrollMobileNav("right")}

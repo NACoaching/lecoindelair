@@ -92,7 +92,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-[#f8fafc] text-[#0f172a] antialiased selection:bg-[#e0f2fe] selection:text-[#0284c7]">
+      <body className="min-h-screen flex flex-col font-sans bg-[#f8fafc] text-[#0f172a] craft-dot-pattern antialiased selection:bg-[#e0f2fe] selection:text-[#0284c7]">
         <Header />
         <main className="flex-1 relative overflow-hidden">{children}</main>
         <Footer />

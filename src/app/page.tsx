@@ -116,64 +116,134 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-16 pb-16 relative">
+    <div className="relative space-y-8 sm:space-y-12 pb-20 craft-dot-pattern overflow-x-hidden">
       {/* Autocollants / Doodles SVG sur les côtés */}
       <CraftDoodles />
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative px-4 sm:px-6 pt-10 sm:pt-16 pb-12 max-w-5xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f0f9ff] text-[#0284c7] text-xs font-bold uppercase tracking-wider mb-6 border border-[#bae6fd] shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
-          <span>Le Guide Climat Intérieur, Déshumidificateurs &amp; Air Sain 2026</span>
-        </div>
+      {/* ================= HERO SECTION ENCADRÉ ================= */}
+      <section className="px-3 pt-4 sm:px-6">
+        <div className="mx-auto max-w-6xl rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#F0F9FF] via-[#E0F2FE] to-[#BAE6FD]/70 border-2 border-[#7dd3fc] p-6 sm:p-10 lg:p-12 shadow-[0_16px_40px_-10px_rgba(2,132,199,0.18)] relative overflow-hidden text-[#0f172a]">
+          {/* Subtle atmospheric glow effects */}
+          <div className="absolute -top-24 -left-24 w-80 h-80 bg-sky-300/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-cyan-300/35 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl pointer-events-none" />
 
-        <h1 className="titre text-4xl sm:text-6xl font-extrabold text-[#0f172a] tracking-tight leading-[1.15] max-w-4xl mx-auto">
-          Assainir son intérieur, éliminer l&apos;humidité et respirer un{" "}
-          <span className="text-[#0284c7] underline decoration-[#bae6fd] decoration-wavy underline-offset-8">
-            air purifié
-          </span>
-          .
-        </h1>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center relative z-10">
+            {/* Left Column: Headline & Value Proposition */}
+            <div className="md:col-span-7 lg:col-span-7 space-y-5 text-left">
+              {/* Pill badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-sky-300/80 text-[#0369a1] text-xs font-bold tracking-wide shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
+                <span>Le Guide Climat Intérieur, Déshumidificateurs &amp; Air Sain 2026</span>
+              </div>
 
-        <p className="mt-6 text-sm sm:text-base text-[#334155] max-w-2xl mx-auto leading-relaxed">
-          Comparatifs indépendants, bancs d&apos;essai de déshumidificateurs à compresseur et adsorption, hygromètres de précision et protocoles anti-moisissures sans chlore pour préserver votre logement durablement.
-        </p>
+              {/* Main Headline */}
+              <h1 className="titre text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#0f172a] tracking-tight leading-[1.14]">
+                Assainir son intérieur, éliminer l&apos;humidité et respirer un{" "}
+                <span className="text-[#0284c7]">
+                  air purifié.
+                </span>
+              </h1>
 
-        {/* CTA Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
-            href="/trouver-mon-appareil"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] text-white text-sm font-bold shadow-md hover:brightness-105 active:scale-95 transition-all group"
-          >
-            <Sparkles className="w-4 h-4 text-[#bae6fd] group-hover:rotate-12 transition-transform" />
-            <span>Diagnostic IA : Trouver mon Appareil</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <a
-            href="#rayons"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#0f172a] text-sm font-bold border border-[#e2e8f0] hover:bg-[#f8fafc] shadow-2xs transition-colors"
-          >
-            <span>Explorer les 5 Rayons</span>
-          </a>
-        </div>
+              {/* Subheading */}
+              <p className="text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed max-w-xl font-normal">
+                Comparatifs indépendants, bancs d&apos;essai de déshumidificateurs à compresseur et adsorption, hygromètres de précision et protocoles anti-moisissures sans chlore pour préserver votre logement durablement.
+              </p>
 
-        {/* Reassurance pills */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-          <div className="p-3.5 rounded-2xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-            <span className="text-xs font-semibold text-[#334155]">Zéro Givre sous 12°C</span>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-            <span className="text-xs font-semibold text-[#334155]">Silence Nocturne &lt; 38 dB</span>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-            <span className="text-xs font-semibold text-[#334155]">Vérification Débits Réels</span>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-            <span className="text-xs font-semibold text-[#334155]">100% Impartial &amp; Indépendant</span>
+              {/* Reassurance pills */}
+              <div className="pt-3 border-t border-sky-200/90 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#334155]">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Zéro givre sous 12°C</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
+                  <span>Silence nocturne &lt; 38 dB</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-700 shrink-0" />
+                  <span>Sélections 100% indépendantes</span>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/trouver-mon-appareil"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] text-white text-xs sm:text-sm font-black hover:brightness-105 shadow-md shadow-sky-500/25 transition-all hover:-translate-y-0.5"
+                >
+                  <Sparkles className="w-4 h-4 text-[#bae6fd]" />
+                  <span>Assistant IA : Trouver mon Appareil</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/guides"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-sky-50 text-[#0f172a] text-xs sm:text-sm font-bold border-2 border-sky-200/90 shadow-xs transition-all"
+                >
+                  <BookOpen className="w-4 h-4 text-[#0284c7]" />
+                  <span>Les Guides Climat &amp; Air</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Visual Air Hygiene Status Card */}
+            <div className="hidden sm:block md:col-span-5 lg:col-span-5 relative">
+              <div className="relative mx-auto max-w-sm rounded-2xl overflow-hidden border-2 border-[#7dd3fc] shadow-xl bg-gradient-to-br from-white via-sky-50/70 to-sky-100/80 p-6 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-sky-100">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Hygrométrie Cible</span>
+                  </div>
+                  <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-[#0369a1] border border-sky-200">45% - 55% RH</span>
+                </div>
+
+                {/* Metrics Visual */}
+                <div className="space-y-3">
+                  <div className="p-3 rounded-xl bg-white/90 border border-sky-100 flex items-center justify-between shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-sky-100 text-[#0284c7] flex items-center justify-center font-bold">
+                        <Droplets className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">Taux d&apos;Humidité Cible</p>
+                        <p className="text-[11px] text-slate-500">Protection murs &amp; santé</p>
+                      </div>
+                    </div>
+                    <span className="text-sm font-extrabold text-emerald-600">50% RH</span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-white/90 border border-sky-100 flex items-center justify-between shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold">
+                        <Wind className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">Séchage Linge Express</p>
+                        <p className="text-[11px] text-slate-500">Sans odeur ni condensation</p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#0284c7]">-70% temps</span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-white/90 border border-sky-100 flex items-center justify-between shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <ShieldCheck className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">Neutralisation Spores</p>
+                        <p className="text-[11px] text-slate-500">Filtres True HEPA H13</p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-emerald-600">99.97%</span>
+                  </div>
+                </div>
+
+                <div className="pt-2 text-center border-t border-sky-100/80">
+                  <p className="text-[11px] font-medium text-slate-500">Protocoles testés pièce par pièce (chambre, salon, cave, dressing)</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
