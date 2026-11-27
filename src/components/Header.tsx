@@ -1,0 +1,303 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Droplets,
+  Activity,
+  Wind,
+  ShieldCheck,
+  Fan,
+  Sparkles,
+  BookOpen,
+  Menu,
+  X,
+  Search,
+  ChevronRight,
+  ChevronLeft,
+} from "lucide-react";
+import SearchModal from "./SearchModal";
+
+export default function Header() {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Mobile horizontal categories scroll state & ref
+  const mobileNavRef = useRef<HTMLDivElement>(null);
+  const [canScrollMobileLeft, setCanScrollMobileLeft] = useState(false);
+  const [canScrollMobileRight, setCanScrollMobileRight] = useState(true);
+
+  const checkMobileScroll = () => {
+    if (mobileNavRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = mobileNavRef.current;
+      setCanScrollMobileLeft(scrollLeft > 8);
+      setCanScrollMobileRight(scrollLeft < scrollWidth - clientWidth - 8);
+    }
+  };
+
+  useEffect(() => {
+    checkMobileScroll();
+    const handleResize = () => checkMobileScroll();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const scrollMobileNav = (direction: "left" | "right") => {
+    if (mobileNavRef.current) {
+      const scrollAmount = direction === "right" ? 180 : -180;
+      mobileNavRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
+  // Global shortcut Cmd+K or Ctrl+K to open search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const rayons = [
+    { slug: "deshumidificateurs-air", name: "Déshumidificateurs", shortName: "Déshumidificateurs", icon: Droplets },
+    { slug: "diagnostic-humidite", name: "Mesure & Hygromètres", shortName: "Diagnostic", icon: Activity },
+    { slug: "sechage-linge-dressing", name: "Séchage Linge & Dressing", shortName: "Séchage Linge", icon: Wind },
+    { slug: "anti-moisissures-traitement", name: "Anti-Moisissures & Murs", shortName: "Anti-Moisissures", icon: ShieldCheck },
+    { slug: "purificateurs-air-spores", name: "Purificateurs & Spores HEPA", shortName: "Purificateurs HEPA", icon: Fan },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 bg-[#f8fafc]/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-xs text-[#0f172a]">
+      {/* Main Top Header Bar */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 lg:gap-3">
+        {/* Logo */}
+        <Link
+          href="/"
+          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] py-1 pl-1.5 pr-3 text-white no-underline shrink-0 transition-all hover:brightness-110 shadow-sm border border-[#38bdf8]/40 group"
+          aria-label="Le Coin de l'Air"
+        >
+          <div className="relative w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center transition-transform group-hover:scale-105 bg-white/20 rounded-full p-0.5 border border-white/30">
+            {/* Air / Shield / Droplet SVG */}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-white">
+              <path d="M12 2v6" />
+              <path d="m4.93 10.93 4.24 4.24" />
+              <path d="M2 18h6" />
+              <path d="M20 18h2" />
+              <path d="M19.07 10.93l-2.12 2.12" />
+              <circle cx="12" cy="18" r="4" />
+            </svg>
+          </div>
+          <span className="titre text-sm sm:text-base font-bold leading-none tracking-tight text-white whitespace-nowrap">
+            Le Coin <span className="text-[#bae6fd]">de l&apos;Air</span>
+          </span>
+        </Link>
+
+        {/* Desktop Main Navigation Bar */}
+        <nav aria-label="Rayons assainissement et air sain" className="hidden lg:block shrink-0">
+          <ul className="flex items-center gap-0.5 xl:gap-1 rounded-full bg-[#f1f5f9] p-0.5 border border-[#e2e8f0] shadow-inner">
+            {rayons.map((rayon) => {
+              const Icon = rayon.icon;
+              const isActive = pathname === `/categorie/${rayon.slug}`;
+              return (
+                <li key={rayon.slug}>
+                  <Link
+                    href={`/categorie/${rayon.slug}`}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                      isActive
+                        ? "bg-[#0284c7] text-white shadow-xs"
+                        : "text-[#334155] hover:text-[#0284c7] hover:bg-white"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{rayon.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Right Action Buttons */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Quick Search Trigger */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9] border border-[#e2e8f0] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+            aria-label="Rechercher un produit ou un guide"
+          >
+            <Search className="w-3.5 h-3.5 text-[#0284c7]" />
+            <span className="hidden sm:inline">Rechercher</span>
+            <kbd className="hidden md:inline-block text-[10px] bg-[#f8fafc] text-[#94a3b8] px-1.5 py-0.5 rounded border border-[#e2e8f0] font-mono">
+              ⌘K
+            </kbd>
+          </button>
+
+          {/* Interactive Quiz CTA */}
+          <Link
+            href="/trouver-mon-appareil"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white text-xs font-bold shadow-xs hover:brightness-105 active:scale-95 transition-all"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#bae6fd]" />
+            <span>Quiz Diagnostic</span>
+          </Link>
+
+          {/* Guides link */}
+          <Link
+            href="/guides"
+            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${
+              pathname === "/guides"
+                ? "bg-[#0284c7] text-white shadow-xs"
+                : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f1f5f9]"
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5 text-[#0284c7]" />
+            <span>Guides</span>
+          </Link>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-1.5 rounded-full bg-white border border-[#e2e8f0] text-[#334155] hover:text-[#0f172a] shadow-2xs transition-colors"
+            aria-label="Ouvrir le menu mobile"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Sub-Navigation Bar (Horizontal Scrollable) */}
+      <div className="lg:hidden relative border-t border-[#e2e8f0] bg-[#f8fafc]">
+        {/* Left Scroll Arrow */}
+        {canScrollMobileLeft && (
+          <div className="absolute left-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/90 to-transparent pr-4 pl-1">
+            <button
+              type="button"
+              onClick={() => scrollMobileNav("left")}
+              className="w-6 h-6 rounded-full bg-white border border-[#e2e8f0] shadow-sm flex items-center justify-center text-[#0284c7] hover:scale-105 active:scale-95 transition cursor-pointer"
+              aria-label="Faire défiler vers la gauche"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        <div
+          ref={mobileNavRef}
+          onScroll={checkMobileScroll}
+          className="flex items-center gap-1.5 overflow-x-auto py-2 px-3 no-scrollbar scroll-smooth"
+        >
+          <div className="flex items-center gap-1.5 shrink-0 pr-6">
+            <Link
+              href="/guides"
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
+                pathname === "/guides"
+                  ? "bg-[#0284c7] text-white shadow-xs"
+                  : "bg-[#0284c7] text-white hover:bg-[#0369a1]"
+              }`}
+            >
+              <BookOpen className="w-3 h-3 text-white" />
+              <span>Guides d&apos;Air</span>
+            </Link>
+            {rayons.map((rayon) => {
+              const Icon = rayon.icon;
+              const isActive = pathname === `/categorie/${rayon.slug}`;
+              return (
+                <Link
+                  key={rayon.slug}
+                  href={`/categorie/${rayon.slug}`}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "bg-[#0284c7] text-white shadow-xs"
+                      : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f1f5f9]"
+                  }`}
+                >
+                  <Icon className="w-3 h-3 text-[#0284c7]" />
+                  <span>{rayon.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right Scroll Arrow */}
+        {canScrollMobileRight && (
+          <div className="absolute right-0 top-0 bottom-0 z-20 flex items-center bg-gradient-to-l from-[#f8fafc] via-[#f8fafc]/90 to-transparent pl-4 pr-1">
+            <button
+              type="button"
+              onClick={() => scrollMobileNav("right")}
+              className="w-6 h-6 rounded-full bg-white border border-[#e2e8f0] shadow-sm flex items-center justify-center text-[#0284c7] hover:scale-105 active:scale-95 transition cursor-pointer"
+              aria-label="Voir les autres catégories"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b-2 border-[#e2e8f0] px-4 py-4 space-y-3 shadow-xl">
+          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+            Rayons Climat Intérieur &amp; Air Sain
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {rayons.map((rayon) => {
+              const Icon = rayon.icon;
+              return (
+                <Link
+                  key={rayon.slug}
+                  href={`/categorie/${rayon.slug}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 p-2.5 rounded-2xl bg-[#f8fafc] text-xs font-bold text-[#0f172a] hover:bg-[#f0f9ff] transition-colors border border-[#e2e8f0]"
+                >
+                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0369a1] to-[#0284c7] flex items-center justify-center text-white shrink-0 shadow-xs">
+                    <Icon className="w-3.5 h-3.5" />
+                  </div>
+                  <span>{rayon.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="pt-2 border-t border-[#e2e8f0] space-y-2">
+            <Link
+              href="/trouver-mon-appareil"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white text-xs font-bold shadow-xs hover:brightness-105 transition-all"
+            >
+              <Sparkles className="w-4 h-4 text-[#bae6fd]" />
+              <span>Quiz Diagnostic : Trouver mon Déshumidificateur</span>
+            </Link>
+
+            <Link
+              href="/guides"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-[#f0f9ff] text-xs font-extrabold text-[#0284c7] border border-[#bae6fd] shadow-sm hover:bg-[#e0f2fe]"
+            >
+              <BookOpen className="w-4 h-4 text-[#0284c7]" />
+              <span>Consulter tous les Guides Climat &amp; Humidité</span>
+            </Link>
+
+            <Link
+              href="/a-propos"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2 rounded-full bg-[#f8fafc] text-xs font-semibold text-[#64748b] hover:text-[#0f172a] border border-[#e2e8f0] transition-colors"
+            >
+              <span>À propos &amp; Méthodologie Le Coin de l&apos;Air</span>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Global Instant Live Search Modal */}
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </header>
+  );
+}

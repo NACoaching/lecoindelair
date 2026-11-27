@@ -1,0 +1,5 @@
+# Redirections globales Le Coin de l'Air
+/articles/* /guides 302
+/produit/* /:splat 301
+/trouver-mon-materiel /trouver-mon-appareil 301
+/vos-creations / 301

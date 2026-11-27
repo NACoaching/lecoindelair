@@ -1,0 +1,182 @@
+[
+  {
+    "id": "deshumidificateurs-air",
+    "slug": "deshumidificateurs-air",
+    "name": "Déshumidificateurs d'Air",
+    "shortName": "Déshumidificateurs",
+    "description": "Le guide d'achat complet des déshumidificateurs pour maison, appartement et sous-sol : modèles à compresseur silencieux pour pièces à vivre, appareils à adsorption par rotor déshydratant pour caves froides (< 12°C), et mini-déshumidificateurs Peltier.",
+    "icon": "Droplets",
+    "badgeColor": "blue",
+    "tagline": "Compresseurs silencieux, adsorption pour caves froides & drainage continu",
+    "heroImage": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1200&q=80",
+    "subCategories": [
+      {
+        "id": "tous",
+        "label": "Tout afficher",
+        "description": "Tous les déshumidificateurs testés par notre pôle technique."
+      },
+      {
+        "id": "adsorption-caves",
+        "label": "Adsorption & Caves Froides",
+        "icon": "Snowflake",
+        "description": "Pour pièces froides (< 15°C et dès 1°C) sans compresseur ni risque de givre."
+      },
+      {
+        "id": "compresseur-maison",
+        "label": "Compresseur & Pièces de Vie",
+        "icon": "Droplets",
+        "description": "Appareils 12L à 25L/jour avec hygrostat électronique et mode buanderie."
+      },
+      {
+        "id": "compacts-peltier",
+        "label": "Compacts & Placards",
+        "icon": "Sparkles",
+        "description": "Mini-déshumidificateurs thermoélectriques ultra-silencieux pour dressings et salles d'eau."
+      }
+    ]
+  },
+  {
+    "id": "diagnostic-humidite",
+    "slug": "diagnostic-humidite",
+    "name": "Mesure & Diagnostic d'Humidité",
+    "shortName": "Diagnostic",
+    "description": "Avant d'équiper, mesurez précisément : thermo-hygromètres connectés Bluetooth/WiFi avec historique sur smartphone, sondes d'ambiance de précision et humidimètres à pointes pour murs et plâtres.",
+    "icon": "Activity",
+    "badgeColor": "sky",
+    "tagline": "Hygromètres connectés, alertes smartphone & testeurs d'humidité murale",
+    "heroImage": "https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1200&q=80",
+    "subCategories": [
+      {
+        "id": "tous",
+        "label": "Tout afficher",
+        "description": "Tous les appareils de mesure et instruments de diagnostic."
+      },
+      {
+        "id": "hygrometres-connectes",
+        "label": "Hygromètres Connectés",
+        "icon": "Activity",
+        "description": "Capteurs suisses de haute précision avec suivi des courbes d'hygrométrie sur application mobile."
+      },
+      {
+        "id": "humidimetres-materiaux",
+        "label": "Humidimètres Murs & Bois",
+        "icon": "Gauge",
+        "description": "Testeurs à pointes pour différencier infiltration dans le mur et condensation d'ambiance."
+      },
+      {
+        "id": "stations-meteo-interieur",
+        "label": "Stations Météo Intérieures",
+        "icon": "Thermometer",
+        "description": "Affichage grand angle température, point de rosée et niveau de confort."
+      }
+    ]
+  },
+  {
+    "id": "sechage-linge-dressing",
+    "slug": "sechage-linge-dressing",
+    "name": "Séchage Linge & Dressing",
+    "shortName": "Séchage Linge",
+    "description": "Faites sécher votre linge sans saturer votre intérieur : étendoirs chauffants basse consommation, déshumidificateurs dédiés au linge avec soufflerie oscillante, et sachets de silice régénérables pour armoires.",
+    "icon": "Wind",
+    "badgeColor": "cyan",
+    "tagline": "Étendoirs chauffants, séchage rapide en appartement & gel de silice",
+    "heroImage": "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1200&q=80",
+    "subCategories": [
+      {
+        "id": "tous",
+        "label": "Tout afficher",
+        "description": "Toutes les solutions pour sécher le linge sans humidité ambiante."
+      },
+      {
+        "id": "sechoirs-chauffants",
+        "label": "Étendoirs Chauffants",
+        "icon": "Zap",
+        "description": "Barres en aluminium chauffantes pour diviser par 3 le temps de séchage sans abîmer les fibres."
+      },
+      {
+        "id": "sachets-silice-armoires",
+        "label": "Sachets de Silice Régénérables",
+        "icon": "Sparkles",
+        "description": "Absorbeurs textiles réutilisables au micro-ondes avec indicateur visuel de saturation."
+      },
+      {
+        "id": "housses-hermetiques",
+        "label": "Housses Sous Vide Étanches",
+        "icon": "Layers",
+        "description": "Compression hermétique pour protéger couettes et manteaux de l'humidité et des acariens."
+      }
+    ]
+  },
+  {
+    "id": "anti-moisissures-traitement",
+    "slug": "anti-moisissures-traitement",
+    "name": "Anti-Moisissures & Murs",
+    "shortName": "Anti-Moisissures",
+    "description": "Solutions curatives et préventives pour éliminer les champignons et moisissures : sprays fongicides sans chlore pour pièces de vie, peintures thermiques anti-condensation et absorbeurs d'angle.",
+    "icon": "ShieldCheck",
+    "badgeColor": "emerald",
+    "tagline": "Fongicides sans chlore, peintures isolantes & barrières anti-condensation",
+    "heroImage": "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1200&q=80",
+    "subCategories": [
+      {
+        "id": "tous",
+        "label": "Tout afficher",
+        "description": "Tous les traitements curatifs et peintures préventives."
+      },
+      {
+        "id": "fongicides-sans-chlore",
+        "label": "Traitements Sans Chlore",
+        "icon": "ShieldCheck",
+        "description": "Sprays actifs écologiques détruisant le mycélium sans vapeurs toxiques dans les chambres."
+      },
+      {
+        "id": "peintures-anti-condensation",
+        "label": "Peintures Thermiques",
+        "icon": "PaintBucket",
+        "description": "Sous-couches à microbilles de verre brisant l'effet paroi froide sur les ponts thermiques."
+      },
+      {
+        "id": "absorbeurs-naturels",
+        "label": "Absorbeurs & Barrières",
+        "icon": "Layers",
+        "description": "Bacs de rétention d'angle et rubans d'étanchéité anti-condensation pour fenêtres."
+      }
+    ]
+  },
+  {
+    "id": "purificateurs-air-spores",
+    "slug": "purificateurs-air-spores",
+    "name": "Purificateurs & Spores HEPA",
+    "shortName": "Purificateurs HEPA",
+    "description": "Éliminez les spores de moisissures en suspension, les allergènes d'acariens et les particules fines : purificateurs certifiés True HEPA H13/H14, combinés 2-en-1 déshumidificateur-purificateur et filtres de rechange.",
+    "icon": "Fan",
+    "badgeColor": "indigo",
+    "tagline": "Filtres True HEPA H13, neutralisation des spores fongiques & combinés 2-en-1",
+    "heroImage": "https://images.unsplash.com/photo-1595053826286-2e59ef79219f?auto=format&fit=crop&w=1200&q=80",
+    "subCategories": [
+      {
+        "id": "tous",
+        "label": "Tout afficher",
+        "description": "Tous les purificateurs d'air et filtres HEPA anti-spores."
+      },
+      {
+        "id": "combines-2en1",
+        "label": "Combinés 2-en-1 Déshumidificateur + HEPA",
+        "icon": "Sparkles",
+        "description": "L'équipement ultime pour assécher l'air et filtrer 99,97% des spores en un seul appareil."
+      },
+      {
+        "id": "purificateurs-hepa-h13",
+        "label": "Purificateurs True HEPA",
+        "icon": "Fan",
+        "description": "Appareils dédiés aux allergies, avec capteur de particules laser et mode nuit silencieux."
+      },
+      {
+        "id": "filtres-rechange",
+        "label": "Filtres & Consommables",
+        "icon": "Layers",
+        "description": "Cartouches charbon actif et HEPA de haute densité pour maintenir une efficacité optimale."
+      }
+    ]
+  }
+]

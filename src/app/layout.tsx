@@ -1,0 +1,132 @@
+import type { Metadata } from "next";
+import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { SITE_CONFIG } from "@/config/site";
+
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fredoka",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.domain),
+  title: {
+    default: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description: SITE_CONFIG.shortDescription,
+  keywords: [
+    "déshumidificateur",
+    "déshumidificateur d air",
+    "déshumidificateur cave froide",
+    "déshumidificateur adsorption",
+    "hygromètre connecté",
+    "séchoir à linge chauffant",
+    "moisissures mur",
+    "anti-moisissure sans chlore",
+    "purificateur air spores moisissure",
+    "taux humidite maison",
+    "qualité air intérieur",
+  ],
+  authors: [{ name: SITE_CONFIG.author }],
+  creator: SITE_CONFIG.publisher,
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: SITE_CONFIG.domain,
+    siteName: SITE_CONFIG.name,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.shortDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  verification: {
+    google: SITE_CONFIG.googleVerification,
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg?v=air2026", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=air2026", sizes: "any" },
+      { url: "/icon.png?v=air2026", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png?v=air2026", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=air2026", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png?v=air2026", sizes: "180x180", type: "image/png" },
+    ],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fr" className={`${fredoka.variable} ${jakarta.variable}`}>
+      <head>
+        {/* LLM & AI Search discovery */}
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
+
+        {/* Amazon Preconnect & DNS Prefetch pour clics instantanés */}
+        <link rel="preconnect" href="https://m.media-amazon.com" />
+        <link rel="dns-prefetch" href="https://m.media-amazon.com" />
+        <link rel="preconnect" href="https://www.amazon.fr" />
+        <link rel="dns-prefetch" href="https://www.amazon.fr" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen flex flex-col font-sans bg-[#f8fafc] text-[#0f172a] antialiased selection:bg-[#e0f2fe] selection:text-[#0284c7]">
+        <Header />
+        <main className="flex-1 relative overflow-hidden">{children}</main>
+        <Footer />
+        {/* Affiliate Pulse Tracker avec exclusion propriétaire */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                  if (window.location.search) {
+                    var p = new URLSearchParams(window.location.search);
+                    if (p.get('admin') === 'true' || p.get('ignore') === '1' || p.get('ignore_tracker') === 'true') {
+                      localStorage.setItem('outcliq_ignore', 'true');
+                      console.info('[Tracker] Mode propriétaire activé : vos visites sont ignorées.');
+                    } else if (p.get('admin') === 'false' || p.get('ignore') === '0') {
+                      localStorage.removeItem('outcliq_ignore');
+                      console.info('[Tracker] Mode propriétaire désactivé : tracking réactivé.');
+                    }
+                  }
+                  if (isLocal || localStorage.getItem('outcliq_ignore') === 'true' || localStorage.getItem('ignore_tracker') === 'true' || localStorage.getItem('admin') === 'true') {
+                    return;
+                  }
+                  var s = document.createElement('script');
+                  s.defer = true;
+                  s.src = "${process.env.NEXT_PUBLIC_TRACKER_URL || "https://affiliate-tracker-nacoachings-projects.vercel.app"}/tracker.js";
+                  s.setAttribute('data-site', 'lecoindelair.com');
+                  document.head.appendChild(s);
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </body>
+    </html>
+  );
+}

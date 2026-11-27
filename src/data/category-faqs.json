@@ -1,0 +1,76 @@
+{
+  "deshumidificateurs-air": [
+    {
+      "question": "Quelle est la différence fondamentale entre un déshumidificateur à compresseur et à adsorption ?",
+      "answer": "Le déshumidificateur à compresseur (condensation) refroidit une plaque métallique pour condenser la vapeur d'eau. Il est très performant et économique dans les pièces chauffées (au-dessus de 15°C). Sous 12°C (caves, sous-sols froids, garages en hiver), la plaque givre et l'appareil cesse de récolter de l'eau. Le modèle à adsorption utilise un rotor déshydratant en zéolithe ou gel de silice : il fonctionne sans aucun compresseur dès 1°C jusqu'à 35°C sans perte d'efficacité, tout en rejetant un air légèrement tiède qui tempère la pièce."
+    },
+    {
+      "question": "Comment calculer la capacité d'extraction en L/24h nécessaire pour ma pièce ?",
+      "answer": "Pour une petite pièce ou chambre de moins de 20 m², un appareil de 10 à 12 L/24h suffit amplement. Pour une pièce à vivre de 20 à 40 m² ou une buanderie où l'on fait sécher du linge, optez pour 16 à 20 L/24h. Pour un grand sous-sol humide, une cave enterrée ou une surface supérieure à 50 m², prévoyez au minimum 25 à 30 L/24h avec une option de drainage continu par tuyau."
+    },
+    {
+      "question": "Peut-on faire fonctionner un déshumidificateur en continu sans vider le bac manuellement ?",
+      "answer": "Oui, la quasi-totalité des appareils récents dispose d'un orifice de drainage continu à l'arrière. En raccordant un tuyau en plastique souple (fourni avec la machine) vers un siphon de sol, une évacuation de machine à laver ou un évier, l'eau s'écoule par gravité en continu sans jamais bloquer l'appareil."
+    },
+    {
+      "question": "Un déshumidificateur consomme-t-il beaucoup d'électricité ?",
+      "answer": "Un modèle à compresseur moderne consomme en moyenne entre 180 et 320 Watts en fonctionnement actif. Grâce à l'hygrostat intégré, il ne tourne pas en permanence : il s'arrête dès que le taux cible (ex. 50%) est atteint, ce qui revient en moyenne à 0,20 € à 0,60 € par jour d'utilisation."
+    }
+  ],
+  "diagnostic-humidite": [
+    {
+      "question": "Quel est le taux d'humidité idéal dans une maison en hiver ?",
+      "answer": "Le taux d'humidité relative recommandé pour un logement sain se situe entre 40 % et 60 % à une température de 19 à 21 °C. En dessous de 35 %, l'air est trop sec et irrite les voies respiratoires. Au-dessus de 65 %, la prolifération des acariens et des moisissures microscopiques s'accélère considérablement."
+    },
+    {
+      "question": "Pourquoi préférer un hygromètre connecté Bluetooth ou WiFi à un modèle classique ?",
+      "answer": "Un hygromètre connecté enregistre l'historique complet des variations d'humidité jour et nuit. Cela permet de repérer précisément les pics (après les douches, lors du séchage du linge ou la nuit pendant le sommeil) et d'évaluer si votre aération est suffisante, tout en recevant des alertes automatiques sur smartphone en cas de dépassement d'un seuil critique."
+    },
+    {
+      "question": "Comment savoir si l'humidité vient d'une infiltration ou de la condensation ?",
+      "answer": "Un humidimètre à pointes pour matériaux permet de trancher immédiatement. En enfonçant les deux électrodes dans le mur ou la plinthe, vous mesurez le taux d'humidité au cœur du matériau. Si le mur est sec au cœur mais humide en surface, il s'agit de condensation d'air. Si le mur est gorgé d'eau en profondeur, il s'agit d'une infiltration extérieure ou d'une remontée capillaire."
+    }
+  ],
+  "sechage-linge-dressing": [
+    {
+      "question": "Pourquoi faire sécher son linge à l'intérieur pose-t-il un problème sanitaire ?",
+      "answer": "Une machine de 6 kg de linge mouillé contient environ 2 à 2,5 litres d'eau qui s'évaporent directement dans la pièce en quelques heures. En appartement fermé, cela fait grimper l'hygrométrie au-delà de 75%, favorise les moisissures dans les angles froids et donne au linge cette odeur désagréable de renfermé causée par les bactéries d'évaporation lente."
+    },
+    {
+      "question": "L'étendoir électrique chauffant abîme-t-il les vêtements délicats ?",
+      "answer": "Non, les barres d'aluminium d'un séchoir chauffant montent à une température modérée (entre 45°C et 55°C), comparable à la tiédeur d'un radiateur doux. Cela accélère l'évaporation sans le frottement mécanique ni la chaleur agressive d'un sèche-linge à tambour, ce qui préserve les lainages, soies et vêtements techniques."
+    },
+    {
+      "question": "Comment fonctionnent les sachets de silice régénérables pour dressing ?",
+      "answer": "Les sachets contiennent des billes de gel de silice microporeuses qui capturent l'humidité ambiante dans les placards confinés. Les modèles modernes intègrent un témoin coloré qui passe de l'orange au vert lorsqu'ils sont saturés. Il suffit ensuite de les placer quelques minutes au micro-ondes pour évaporer l'eau et les réutiliser des dizaines de fois."
+    }
+  ],
+  "anti-moisissures-traitement": [
+    {
+      "question": "Pourquoi vaut-il mieux éviter l'eau de Javel sur les moisissures des murs ?",
+      "answer": "L'eau de Javel blanchit la surface et donne l'illusion de la propreté, mais elle est composée à 95% d'eau. Le chlore s'évapore très vite en dégageant des vapeurs toxiques, tandis que l'eau pénètre dans le plâtre ou la brique et nourrit les racines profondes du champignon (mycélium), qui réapparaît quelques semaines plus tard. Les fongicides écologiques sans chlore ou le vinaigre concentré détruisent le champignon en profondeur."
+    },
+    {
+      "question": "Comment fonctionne une peinture thermique anti-condensation ?",
+      "answer": "La peinture thermique contient des micro-billes de verre ou de céramique sous vide. En créant une barrière isolante microscopique à la surface du mur, elle réduit le pont thermique (« effet paroi froide »). L'air chaud et humide n'entre plus en contact avec une surface glacée, ce qui empêche le point de rosée et la formation de gouttelettes."
+    },
+    {
+      "question": "Les absorbeurs d'humidité chimiques à pastille sont-ils suffisants ?",
+      "answer": "Ils sont utiles uniquement dans les très petits volumes confinés (un tiroir, un placard à chaussures de moins de 2 m³). Dans une pièce de vie, ils sont saturés en quelques jours et ne peuvent absorber que quelques centilitres par semaine, contre 10 à 20 litres par jour pour un déshumidificateur électrique."
+    }
+  ],
+  "purificateurs-air-spores": [
+    {
+      "question": "Un purificateur d'air peut-il éliminer les spores de moisissures ?",
+      "answer": "Oui, à condition d'être équipé d'un véritable filtre True HEPA (classe H13 ou H14). Les spores de moisissures mesurent généralement entre 1 et 10 microns. Un filtre HEPA H13 capture 99,97% des particules dès 0,3 micron, neutralisant les spores en suspension dans l'air avant qu'elles ne se déposent sur les murs ou ne soient inhalées."
+    },
+    {
+      "question": "Vaut-il mieux un appareil 2-en-1 (déshumidificateur + purificateur) ou deux appareils séparés ?",
+      "answer": "Si vous manquez de place et souffrez à la fois d'humidité et d'allergies respiratoires, un combiné 2-en-1 est idéal car il condense l'eau tout en filtrant l'air à travers un filtre HEPA. Si votre problème d'humidité est concentré dans une cave froide ou un garage, préférez deux appareils dédiés pour ne pas gaspiller de filtres coûteux dans une pièce non habitée."
+    },
+    {
+      "question": "À quelle fréquence faut-il remplacer les filtres HEPA d'un purificateur ?",
+      "answer": "Dans un logement standard, le filtre HEPA se remplace tous les 6 à 12 mois selon le niveau d'empoussièrement et la présence d'animaux. Le préfiltre lavable en mousse ou tissu doit quant à lui être aspiré ou rincé une fois par mois pour préserver le débit d'air."
+    }
+  ]
+}
