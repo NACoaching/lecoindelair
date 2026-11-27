@@ -626,20 +626,20 @@
   {
     "id": "levoit-core-300s-purificateur-air-connecte-hepa-h13",
     "slug": "levoit-core-300s-purificateur-air-connecte-hepa-h13",
-    "title": "Levoit Core 300S Purificateur d'Air Intelligent Connecté Filtre True HEPA H13",
+    "title": "Levoit Core 300S Purificateur d'Air CADR 240m³/h (True HEPA & Capteur AirSight Plus)",
     "brand": "Levoit",
     "categorySlug": "purificateurs-air-spores",
     "subCategory": "purificateurs-hepa-h13",
     "subCategoryLabel": "Purificateurs True HEPA",
     "badge": "Le N°1 Mondial Anti-Spores & Allergies",
-    "tagline": "Filtre True HEPA H13 certifié 99,97% des spores dès 0,3 micron, mode nuit ultra-silencieux (22 dB) et contrôle vocal Alexa/Google.",
-    "description": "Le Levoit Core 300S est la référence internationale pour assainir l'air des chambres et pièces de vie souffrant de moisissures ou d'acariens. Son système de filtration vortex à 3 étapes capture les grosses poussières, neutralise les odeurs de moisi grâce à son charbon actif haute densité, et stoppe 99,97% des spores microscopiques de moisissures en suspension avec son filtre True HEPA H13. Doté d'un capteur laser intelligent, il ajuste automatiquement sa vitesse dès qu'une pollution est détectée.",
+    "tagline": "Filtre True HEPA capture contre allergies et spores, CADR 240 m³/h jusqu'à 50 m², mode silencieux 22 dB et contrôle par application.",
+    "description": "Le Levoit Core 300S est la référence pour assainir l'air des chambres et pièces de vie souffrant d'humidité ou de moisissures. Son système de filtration vortex à 3 étapes capture les grosses poussières, neutralise les odeurs grâce à son charbon actif haute densité, et stoppe les spores de moisissures en suspension avec son filtre True HEPA certifié. Doté du capteur laser intelligent AirSight Plus, il ajuste automatiquement sa vitesse dès qu'une pollution est détectée.",
     "priceRange": "€€",
-    "priceIndication": "Autour de 139 €",
-    "rating": 4.8,
-    "reviewCount": 7890,
+    "priceIndication": "Autour de 119 €",
+    "rating": 4.4,
+    "reviewCount": 495,
     "amazonAsin": "B08FJ7W8N8",
-    "affiliateUrl": "https://www.amazon.fr/dp/B08FJ7W8N8?tag=lecoindelair-21",
+    "affiliateUrl": "https://link.amazon/B04t0RAdB",
     "imageUrl": "/products/levoit-core-300s-purificateur-air-connecte-hepa-h13.jpg",
     "pros": [
       "Capture prouvée de 99,97% des spores de moisissures et allergènes",
@@ -650,32 +650,33 @@
       "Remplacement du filtre annuel (environ 25 €)"
     ],
     "features": {
-      "Filtration": "True HEPA H13 + Charbon actif haute absorption + Préfiltre",
-      "CADR (Débit d'air purifié)": "240 m³/h (purifie 40 m² en 30 minutes)",
-      "Niveau sonore": "22 dB en mode veille",
-      "Contrôle": "WiFi, tactile, Alexa et Google Assistant"
+      "Filtration": "True HEPA + Charbon actif haute absorption + Préfiltre",
+      "CADR (Débit d'air purifié)": "240 m³/h (jusqu'à 50 m²)",
+      "Niveau sonore": "22 dB en mode veille silencieux",
+      "Capteur": "AirSight Plus haute précision",
+      "Contrôle": "WiFi smartphone, tactile, Alexa & Google Assistant"
     },
     "targetAudience": "Personnes asthmatiques, allergiques ou vivant dans un logement ayant souffert de moisissures sur les murs.",
     "verdict": "Le purificateur d'air le plus fiable et plébiscité du marché. Respirez enfin un air débarrassé de toute spore.",
-    "updatedAt": "2026-11-21"
+    "updatedAt": "2026-11-27"
   },
   {
     "id": "pro-breeze-combine-deshumidificateur-purificateur-air-2en1",
     "slug": "pro-breeze-combine-deshumidificateur-purificateur-air-2en1",
-    "title": "Pro Breeze Combiné 2-en-1 Déshumidificateur 12L & Purificateur d'Air HEPA",
+    "title": "Pro Breeze Déshumidificateur d'Air Intelligent 20L/jour (Compresseur WiFi & Mode Linge)",
     "brand": "Pro Breeze",
     "categorySlug": "purificateurs-air-spores",
     "subCategory": "combines-2en1",
     "subCategoryLabel": "Combinés 2-en-1 Déshumidificateur + HEPA",
     "badge": "Le Duo Tout-en-Un : Assèche & Filtre l'Air",
-    "tagline": "Condense jusqu'à 12L d'eau par jour tout en purifiant l'air à travers un véritable filtre True HEPA et charbon actif.",
-    "description": "Pourquoi acheter deux appareils quand un seul peut tout faire ? Le Pro Breeze 2-en-1 résout simultanément l'excès d'humidité et la pollution de l'air ambiant. Pendant que son compresseur extrait jusqu'à 12 litres d'eau par jour, son flux d'air traverse un filtre True HEPA qui retient les spores de moisissures, les pollens et la poussière. Il peut fonctionner en mode déshumidificateur seul, en purificateur seul, ou les deux simultanément.",
+    "tagline": "Compresseur intelligent 20L/jour basse consommation avec connectivité WiFi, mode séchage de linge turbo et filtration d'air intégrée.",
+    "description": "Le déshumidificateur Pro Breeze 20L intelligent combine une puissance d'extraction remarquable avec un contrôle à distance complet par WiFi. Capable de capturer jusqu'à 20 litres d'eau par jour, il dispose d'un hygrostat électronique avec indicateur lumineux tricolore de confort, d'un mode turbo spécial séchage du linge et d'un système de filtration pour assainir l'air des poussières et particules ambiantes.",
     "priceRange": "€€€",
-    "priceIndication": "Autour de 219 €",
-    "rating": 4.6,
-    "reviewCount": 980,
+    "priceIndication": "Autour de 184 €",
+    "rating": 4.2,
+    "reviewCount": 404,
     "amazonAsin": "B08Y5W8TKB",
-    "affiliateUrl": "https://www.amazon.fr/dp/B08Y5W8TKB?tag=lecoindelair-21",
+    "affiliateUrl": "https://link.amazon/B0bYTVUtv",
     "imageUrl": "/products/pro-breeze-combine-deshumidificateur-purificateur-air-2en1.jpg",
     "pros": [
       "Gain de place et d'argent considérable par rapport à deux machines distinctes",
@@ -686,32 +687,33 @@
       "Le remplacement des filtres est nécessaire pour maintenir la partie purification active"
     ],
     "features": {
-      "Extraction": "12 L / 24h",
-      "Filtration": "True HEPA + Préfiltre",
-      "Modes": "Déshumidification, Purification seule, Mode Nuit, Séchage de linge",
-      "Réservoir": "2 Litres avec option tuyau continu"
+      "Capacité d'extraction": "20 Litres / 24h",
+      "Connectivité": "WiFi avec application smartphone",
+      "Modes": "Automatique, Séchage de linge continu, Nuit silencieux",
+      "Filtration": "Filtre à air lavable anti-poussières et particules",
+      "Réservoir & Drainage": "Bac grande capacité avec arrêt automatique ou tuyau continu"
     },
     "targetAudience": "Habitants d'appartements urbains voulant un air à la fois sec et dépollué sans multiplier les appareils.",
     "verdict": "L'appareil hybride le plus intelligent pour assainir complètement une pièce de vie en un seul geste.",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-11-27"
   },
   {
     "id": "rowenta-pure-air-essential-pu3030f0",
     "slug": "rowenta-pure-air-essential-pu3030f0",
-    "title": "Rowenta Pure Air Essential PU3030F0 Purificateur d'Air Haute Efficacité",
+    "title": "Rowenta Pure Air Essential PU2530F0 Purificateur d'Air Intérieur Haute Performance",
     "brand": "Rowenta",
     "categorySlug": "purificateurs-air-spores",
     "subCategory": "purificateurs-hepa-h13",
     "subCategoryLabel": "Purificateurs True HEPA",
     "badge": "Grande Surface & Filtration Express 90 m²",
-    "tagline": "3 niveaux de filtration haute densité, débit d'air 230 m³/h et format compact vertical élégant pour toute la maison.",
-    "description": "Le Rowenta Pure Air Essential est conçu pour les pièces familiales spacieuses jusqu'à 90 m². Son système à triple action élimine jusqu'à 99,9% des particules fines et spores grâce à son filtre à particules haute densité et sa couche de charbon actif qui absorbe les fumées et odeurs de renfermé. Avec ses 3 vitesses réglables dont un mode silencieux très discret, il assainit le salon ou la salle à manger en quelques dizaines de minutes.",
-    "priceRange": "€€",
-    "priceIndication": "Autour de 119 €",
-    "rating": 4.6,
-    "reviewCount": 1340,
+    "tagline": "3 niveaux de filtration haute performance, 3 vitesses avec mode nuit silencieux, minuterie et indicateur d'usure du filtre.",
+    "description": "Le Rowenta Pure Air Essential PU2530F0 purifie l'air d'une pièce de 12 m² en seulement 8 minutes chrono. Doté de 3 niveaux de filtration spécialisés (préfiltre, filtre charbon actif et filtre particules fines), il élimine les allergènes, les spores de moisissure et les mauvaises odeurs. Son mode silencieux nocturne garantit un sommeil sans nuisance tout en maintenant un air sain.",
+    "priceRange": "€",
+    "priceIndication": "Autour de 99 €",
+    "rating": 4.3,
+    "reviewCount": 628,
     "amazonAsin": "B08KGBQ7X2",
-    "affiliateUrl": "https://www.amazon.fr/dp/B08KGBQ7X2?tag=lecoindelair-21",
+    "affiliateUrl": "https://link.amazon/B0enGi3AG",
     "imageUrl": "/products/rowenta-pure-air-essential-pu3030f0.jpg",
     "pros": [
       "Capacité de brassage élevée adaptée aux grands séjours ouverts",
@@ -722,12 +724,14 @@
       "Pas de connectivité WiFi (pilotage manuel uniquement)"
     ],
     "features": {
-      "Débit": "230 m³/h CADR",
-      "Filtration": "3 étapes (Préfiltre, Charbon actif, Particules fines)",
-      "Surface": "Jusqu'à 90 m²"
+      "Vitesse de purification": "Purifie 12 m² en 8 minutes",
+      "Filtration": "3 niveaux (Préfiltre, Charbon actif, Filtre particules)",
+      "Vitesses": "3 vitesses dont Mode nuit silencieux",
+      "Fonctions": "Minuteur programmable et voyant de changement de filtre",
+      "Efficacité énergétique": "Classe énergétique B basse consommation"
     },
     "targetAudience": "Familles cherchant un purificateur simple, puissant et pérenne de grande marque française pour assainir leur pièce principale.",
     "verdict": "Une référence éprouvée qui offre une excellente puissance de brassage pour un budget très contenu.",
-    "updatedAt": "2026-11-21"
+    "updatedAt": "2026-11-27"
   }
 ]
