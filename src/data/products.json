@@ -1365,5 +1365,86 @@
     "targetAudience": "Ceux qui recherchent un petit déshumidificateur design et discret avec filtration des odeurs pour une chambre ou un bureau.",
     "verdict": "Une superbe alternative italienne aux modèles asiatiques génériques. Le filtre au charbon actif est un vrai plus contre les odeurs d'humidité.",
     "updatedAt": "2026-11-28"
+  },
+  {
+    "id": "shinco-deshumidificateur-air-silencieux-10l",
+    "slug": "shinco-deshumidificateur-air-silencieux-10l",
+    "title": "SHINCO Déshumidificateur d'Air Silencieux 10L/jour (Bac Transparent & Mode Linge)",
+    "brand": "Shinco",
+    "categorySlug": "deshumidificateurs-air",
+    "subCategory": "compresseur-maison",
+    "subCategoryLabel": "Compresseur & Pièces de Vie",
+    "badge": "N°1 Petit Budget Compresseur (Moins de 100 €)",
+    "tagline": "Compresseur compact 10L/24h avec grand réservoir transparent teinté, minuterie 24h et fonction séchage du linge.",
+    "description": "Le déshumidificateur Shinco 10L est l'une des révélations du marché pour équiper les petits appartements, chambres ou studios jusqu'à 15-20 m² à moins de 100 €. Équipé d'un compresseur moderne au gaz naturel R290, il extrait jusqu'à 10 litres d'eau par jour avec une consommation électrique mesurée. Sa grande particularité esthétique et pratique réside dans son bac de récupération transparent teinté en façade, qui permet de voir le niveau d'eau instantanément sans ouvrir l'appareil. Doté d'un affichage numérique de l'hygrométrie en temps réel sur la façade avant, d'un mode séchage de linge express, d'une minuterie 24h et de 4 roulettes, il est livré avec son tuyau de drainage continu.",
+    "priceRange": "€",
+    "priceIndication": "Moins de 100 €",
+    "rating": 4.4,
+    "reviewCount": 1022,
+    "amazonAsin": "B09Q24NSNK",
+    "affiliateUrl": "https://link.amazon/B0fXHFZgJ",
+    "imageUrl": "/products/shinco-deshumidificateur-air-silencieux-10l.jpg",
+    "pros": [
+      "Rapport qualité/prix exceptionnel à moins de 100 € pour un compresseur 10L",
+      "Réservoir d'eau transparent en façade très pratique pour surveiller le niveau",
+      "Affichage digital élégant du taux d'humidité directement en façade",
+      "Fonction séchage du linge et minuterie 24h intégrées",
+      "Tuyau de vidange continue fourni pour cave ou buanderie"
+    ],
+    "cons": [
+      "Capacité de 10L/jour optimale pour les surfaces jusqu'à 20 m² (chambre, studio)",
+      "Bruit de compresseur présent en vitesse rapide (environ 42 dB)"
+    ],
+    "features": {
+      "Capacité d'extraction": "Jusqu'à 10 L / 24h",
+      "Surface recommandée": "Jusqu'à 15-20 m²",
+      "Réservoir & Vidange": "Bac amovible 2L transparent ou drainage continu (tuyau inclus)",
+      "Fonctions": "Hygrostat réglable, Mode Séchage Linge, Minuterie 24h, Dégivrage auto",
+      "Mobilité": "4 roulettes pivotantes à 360°"
+    },
+    "targetAudience": "Idéal pour les étudiants, locataires et petits budgets cherchant un vrai déshumidificateur à compresseur efficace pour assainir une chambre ou un studio sans se ruiner.",
+    "verdict": "Le champion de l'entrée de gamme à compresseur. À moins de 100 €, il offre des prestations et des finitions dignes de modèles coûtant 50 € de plus.",
+    "updatedAt": "2026-11-28"
+  },
+  {
+    "id": "stadler-form-theo-deshumidificateur-10l",
+    "slug": "stadler-form-theo-deshumidificateur-10l",
+    "title": "Stadler Form Theo Déshumidificateur d'Air Design 10L/jour (Jusqu'à 40 m²)",
+    "brand": "Stadler Form",
+    "categorySlug": "deshumidificateurs-air",
+    "subCategory": "compresseur-maison",
+    "subCategoryLabel": "Compresseur & Pièces de Vie",
+    "badge": "Design Suisse Minimaliste & Finition Élégante",
+    "tagline": "Lignes scandinaves épurées, régulation hygrostat précise 40-50-60%, minuterie programmable et poignée de transport intégrée.",
+    "description": "Conçu en Suisse, le déshumidificateur Stadler Form Theo brise les codes habituels de l'électroménager utilitaire en proposant un objet au design sobre, discret et résolument contemporain. Capable d'extraire jusqu'à 10 litres d'humidité par jour dans des pièces jusqu'à 40 m², il régule l'humidité de manière entièrement automatique grâce à son hygrostat électronique intégré réglable sur 40%, 50% ou 60%. Theo s'éteint automatiquement une fois le taux atteint ou dès que son réservoir de 2,1L est plein. Grâce à sa poignée escamotable supérieure et son tuyau de drainage continu fourni, il s'intègre harmonieusement dans les salons soignés, chambres d'hôtes ou appartements d'architecte.",
+    "priceRange": "€€€",
+    "priceIndication": "Entre 200 € et 250 €",
+    "rating": 4.2,
+    "reviewCount": 54,
+    "amazonAsin": "B07WD4YJNJ",
+    "affiliateUrl": "https://link.amazon/B06xS8u7S",
+    "imageUrl": "/products/stadler-form-theo-deshumidificateur-10l.jpg",
+    "pros": [
+      "Design suisse d'une grande élégance qui valorise la décoration intérieure",
+      "Régulation automatique précise par paliers (40%, 50%, 60%)",
+      "Poignée de transport escamotable très pratique pour le déplacer facilement",
+      "Tuyau de vidange inclus pour une déshumidification autonome en continu",
+      "Arrêt automatique de sécurité en cas de bac plein"
+    ],
+    "cons": [
+      "Tarif plus élevé justifié par sa conception et son design premium suisse",
+      "Capacité de 10L/jour adaptée aux surfaces intermédiaires jusqu'à 35-40 m²"
+    ],
+    "features": {
+      "Capacité d'extraction": "Jusqu'à 10 L / 24h",
+      "Surface recommandée": "Jusqu'à 40 m²",
+      "Hygrostat": "Régulation électronique 40%, 50%, 60% ou fonctionnement continu",
+      "Minuterie": "Programmable de 1 à 7 heures",
+      "Réservoir": "2,1 Litres avec arrêt automatique + tuyau de drainage fourni",
+      "Design": "Conception suisse Stadler Form"
+    },
+    "targetAudience": "Amateurs de design, appartements soignés et tous ceux qui refusent d'installer un appareil laid ou industriel au milieu de leur séjour.",
+    "verdict": "Le plus bel appareil de sa catégorie. Si l'esthétique compte autant que l'efficacité pour votre intérieur, le Stadler Form Theo est le choix parfait.",
+    "updatedAt": "2026-11-28"
   }
 ]
