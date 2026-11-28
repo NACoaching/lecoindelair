@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
     },
     openGraph: {
-      title: `${category.name} - Matériel d'Atelier & Comparatifs | ${SITE_CONFIG.name}`,
+      title: `${category.name} - Bancs d'Essai & Comparatifs 2026 | ${SITE_CONFIG.name}`,
       description: category.description,
       url: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
       siteName: SITE_CONFIG.name,
@@ -167,13 +167,13 @@ export default async function CategoryPage({ params }: Props) {
           <span className="text-[#241b16] font-bold">{category.name}</span>
         </nav>
 
-        {/* Category Hero: Lumineux, Chaleureux & Atelier Créatif (même style que la page principale) */}
-        <div className="mx-auto rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#FFF5ED] via-[#FFEADB] to-[#FED6BF] border-2 border-[#F9BA98] p-6 sm:p-8 lg:p-10 shadow-[0_16px_40px_-10px_rgba(224,82,56,0.18)] relative overflow-hidden text-[#2D1B13]">
+        {/* Category Hero: Climat Intérieur & Air Sain */}
+        <div className="mx-auto rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#f0f9ff] via-[#f8fafc] to-[#e0f2fe] border-2 border-[#bae6fd] p-6 sm:p-8 lg:p-10 shadow-[0_16px_40px_-10px_rgba(2,132,199,0.15)] relative overflow-hidden text-[#0f172a]">
           {/* Background image on mobile with light warm overlay */}
           <div className="absolute inset-0 lg:hidden pointer-events-none opacity-20">
             <Image
               src={heroImageSrc}
-              alt={`Atelier créatif ${category.name} en arrière-plan`}
+              alt={`Le Coin de l'Air - ${category.name}`}
               fill
               priority
               sizes="100vw"
@@ -193,16 +193,16 @@ export default async function CategoryPage({ params }: Props) {
                 <div className={`w-9 h-9 rounded-xl ${accents.iconBg} flex items-center justify-center shadow-md`}>
                   {getCategoryIcon(category.icon)}
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-orange-300/80 text-[#C2410C] text-xs font-bold tracking-wide shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#E05238]" />
-                  <span>Rayon d&apos;Atelier • Sélection 2026</span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-sky-300 text-[#0369a1] text-xs font-bold tracking-wide shadow-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
+                  <span>Banc d&apos;Essai Climat • Sélection 2026</span>
                 </span>
-                <span className="text-xs text-[#5C3C2C] font-semibold hidden sm:inline">
+                <span className="text-xs text-[#334155] font-semibold hidden sm:inline">
                   • {categoryProducts.length} références testées
                 </span>
               </div>
 
-              <h1 className="titre text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#2D1B13] tracking-tight leading-[1.14]">
+              <h1 className="titre text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0f172a] tracking-tight leading-[1.14]">
                 {category.name}
               </h1>
 
@@ -211,14 +211,14 @@ export default async function CategoryPage({ params }: Props) {
               </p>
 
               {/* Reassurance pills inline */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#5C3C2C] pt-2 border-t border-orange-200/90">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#5C3C2C] pt-2 border-t border-sky-200/90">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Sélections d&apos;atelier vérifiées</span>
+                  <span>Tests & mesures réelles</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Conseils pour bien débuter</span>
+                  <span>Conseils d'experts climat</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0" />
@@ -229,10 +229,10 @@ export default async function CategoryPage({ params }: Props) {
 
             {/* Right Column: Theme Dedicated Photograph with glowing frame & floating badge */}
             <div className="hidden lg:block lg:col-span-4 relative">
-              <div className="relative mx-auto aspect-[4/3] rounded-2xl overflow-hidden border-3 border-[#F9BA98] shadow-xl bg-orange-100 group">
+              <div className="relative mx-auto aspect-[4/3] rounded-2xl overflow-hidden border-3 border-[#bae6fd] shadow-xl bg-white group p-3 flex items-center justify-center">
                 <Image
                   src={heroImageSrc}
-                  alt={`Atelier créatif ${category.name}`}
+                  alt={`Le Coin de l'Air - ${category.name}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 30vw"
@@ -242,7 +242,7 @@ export default async function CategoryPage({ params }: Props) {
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-orange-200 text-[#C2410C] text-[11px] font-bold shadow-md">
                     <Sparkles className="w-3.5 h-3.5 text-[#E05238]" />
-                    <span>Coin Créatif Atelier 2026</span>
+                    <span>Le Coin de l'Air • Édition 2026</span>
                   </span>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default async function CategoryPage({ params }: Props) {
           </section>
         )}
 
-        {/* FAQ d'Atelier avec Schema.org FAQPage */}
+        {/* FAQ Spécialisée avec Schema.org FAQPage */}
         {faqs.length > 0 && (
           <CategoryFAQ categoryName={category.name} faqs={faqs} />
         )}

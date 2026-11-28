@@ -32,7 +32,7 @@ export default function ContactForm({
     parts.push(`Date : ${new Date().toLocaleDateString("fr-FR")}`);
     parts.push("\n--- Message ---");
     parts.push(message.trim() || "(Message vide)");
-    parts.push("\n---\nEnvoyé depuis le formulaire Coin-Créatif.com");
+    parts.push("\n---\nEnvoyé depuis le formulaire LeCoinDeLAir.com");
     return parts.join("\n");
   };
 
@@ -76,7 +76,7 @@ export default function ContactForm({
             <div>
               <p className="font-bold text-[#241b16] text-sm">Une question ou une remarque ?</p>
               <p className="text-xs text-[#75645b]">
-                Écrivez directement à notre atelier : <span className="font-mono text-[#e05238] font-semibold">{defaultEmail}</span>
+                Écrivez directement à notre rédaction : <span className="font-mono text-[#e05238] font-semibold">{defaultEmail}</span>
               </p>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function ContactForm({
                 <option value={`Proposition de partenariat - ${SITE_CONFIG.name}`}>
                   Proposition de partenariat
                 </option>
-                <option value="Autre demande - Coin Créatif">Autre demande</option>
+                <option value="Autre demande - Le Coin de l'Air">Autre demande</option>
               </select>
             </div>
 

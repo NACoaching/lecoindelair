@@ -40,7 +40,7 @@ export default function TopThreePodium({ products, categoryName }: TopThreePodiu
   const podium = [
     {
       product: topPick,
-      label: "Choix N°1 de l'Atelier",
+      label: "Choix N°1 de la Rédaction",
       tagline: "Le plus plébiscité & testé",
       icon: Trophy,
       badgeStyle: "bg-amber-100 text-amber-900 border-amber-300",
@@ -58,7 +58,7 @@ export default function TopThreePodium({ products, categoryName }: TopThreePodiu
     },
     {
       product: favoritePick,
-      label: "Coup de Cœur Créatif",
+      label: "Coup de Cœur Rédaction",
       tagline: "Idéal pour bien débuter",
       icon: Sparkles,
       badgeStyle: "bg-orange-100 text-[#e05238] border-orange-200",
@@ -74,13 +74,13 @@ export default function TopThreePodium({ products, categoryName }: TopThreePodiu
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#fff0ea] text-[#e05238] border border-orange-200 mb-2">
             <Trophy className="w-3.5 h-3.5" />
-            <span>Verdict Rapide d&apos;Atelier</span>
+            <span>Verdict Rapide de la Rédaction</span>
           </div>
           <h2 className="titre text-2xl sm:text-3xl font-bold text-[#241b16]">
             Le Top 3 des experts en {categoryName}
           </h2>
           <p className="text-xs sm:text-sm text-[#75645b] mt-1">
-            Pressé(e) ? Voici les 3 références les plus recommandées selon vos priorités d&apos;atelier.
+            Pressé(e) ? Voici les 3 références les plus recommandées selon vos besoins d&apos;assainissement.
           </p>
         </div>
       </div>

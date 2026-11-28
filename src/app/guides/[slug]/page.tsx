@@ -231,7 +231,7 @@ export default async function GuideDetailPage({ params }: Props) {
             className="px-3 py-1 rounded-full bg-white text-[#e05238] font-bold flex items-center gap-1.5 border border-orange-200 hover:bg-[#fff0ea] transition-colors"
           >
             {getCategoryIcon(guide.categorySlug)}
-            <span>{category?.name || "Rayon d'Atelier"}</span>
+            <span>{category?.name || "Rayon Climat"}</span>
           </Link>
           <span className="flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-amber-600" />
@@ -254,7 +254,7 @@ export default async function GuideDetailPage({ params }: Props) {
 
       {/* HERO STAR PRODUCT (Le Choix en Bref) */}
       {starProduct && (
-        <div id="choix-atelier">
+        <div id="choix-redaction">
           <GuideStarProduct product={starProduct} guideTitle={guide.title} />
         </div>
       )}
@@ -350,7 +350,7 @@ export default async function GuideDetailPage({ params }: Props) {
               >
                 <div>
                   <span className="text-[11px] font-bold text-[#e05238] uppercase tracking-wider block mb-1">
-                    Dossier d&apos;Atelier
+                    Guide d&apos;Achat
                   </span>
                   <h3 className="titre font-bold text-base text-[#241b16] group-hover:text-[#e05238] transition-colors leading-snug mb-2">
                     <Link href={`/guides/${sib.slug}`}>{sib.title}</Link>

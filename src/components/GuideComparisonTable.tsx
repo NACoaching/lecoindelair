@@ -127,7 +127,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
               <div className="bg-[#fcf7f0] rounded-xl p-2.5 text-xs text-[#5c4a3e] border border-[#f0e7dd] leading-snug">
                 <span className="font-bold text-[#241b16]">Idéal pour : </span>
                 <span>
-                  {p.targetAudience || p.tagline || "Créatifs débutants à confirmés"}
+                  {p.targetAudience || p.tagline || "Tous profils de logement"}
                 </span>
               </div>
 
@@ -213,7 +213,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
                   {/* Idéal pour */}
                   <td className="py-3.5 px-4 text-[#5c4a3e] leading-snug">
                     <span className="font-medium">
-                      {p.targetAudience || p.tagline || "Créatifs débutants à confirmés"}
+                      {p.targetAudience || p.tagline || "Tous profils de logement"}
                     </span>
                   </td>
 

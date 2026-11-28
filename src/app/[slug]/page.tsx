@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre test d'atelier, points forts, caractéristiques et prix (${product.priceIndication}). Noté ${product.rating}/5 par ${product.reviewCount} avis créatifs.`;
+  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre banc d'essai complet, points forts, caractéristiques et prix (${product.priceIndication}). Noté ${product.rating}/5 par ${product.reviewCount} utilisateurs vérifiés.`;
 
   return {
     title: `${product.title} : Avis, Test & Prix 2026 | ${SITE_CONFIG.name}`,
@@ -47,13 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${product.title} prix`,
       `${product.brand}`,
       product.categorySlug,
-      "matériel créatif atelier 2026",
+      "qualité air humidité 2026",
     ],
     alternates: {
       canonical: `${SITE_CONFIG.domain}/${product.slug}`,
     },
     openGraph: {
-      title: `${product.title} : Avis & Test d'Atelier | ${SITE_CONFIG.name}`,
+      title: `${product.title} : Avis & Test Complet | ${SITE_CONFIG.name}`,
       description: cleanDesc,
       url: `${SITE_CONFIG.domain}/${product.slug}`,
       siteName: SITE_CONFIG.name,
@@ -224,7 +224,7 @@ export default async function ProductDetailPage({ params }: Props) {
   // High-Intent Product Q&A (FAQPage Schema & UX)
   const productFaqs = [
     {
-      question: `Quel est l'avis d'atelier de l'équipe sur ${product.title} ?`,
+      question: `Quel est l'avis de la rédaction sur ${product.title} ?`,
       answer: product.verdict,
     },
     {
@@ -379,7 +379,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </div>
 
-      {/* E-E-A-T Scorecard (Protocole d'Évaluation d'Atelier) */}
+      {/* E-E-A-T Scorecard (Protocole d'Évaluation Technique) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#faf5ed] border-2 border-[#eadfd3]">
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
           <div className="text-[10px] font-bold uppercase text-[#8c786c]">Prise en Main</div>
@@ -440,14 +440,14 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="p-5 rounded-[1.75rem] bg-[#fde9df] border border-[#fad8c7]">
           <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-[#e05d44] mb-1">
             <HeartHandshake className="w-4 h-4" />
-            <span>Pour quel profil d&apos;atelier ?</span>
+            <span>Pour quel profil d&apos;utilisation ?</span>
           </div>
           <p className="text-xs sm:text-sm text-[#3d2f2a]">
             {product.targetAudience}
           </p>
         </div>
 
-        {/* The Atelier Verdict */}
+        {/* Le Verdict de la Rédaction */}
         <div className="pt-4 border-t border-[#efe4da]">
           <h3 className="titre text-xl font-bold text-[#3d2f2a] mb-2">
             L&apos;avis récapitulatif
@@ -457,7 +457,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-[2rem] bg-[#f8f1ea] border border-[#efe4da]">
             <div>
-              <div className="text-xs text-[#9c8a80]">Équiper son atelier :</div>
+              <div className="text-xs text-[#9c8a80]">Prix indicatif :</div>
               <div className="titre text-base font-bold text-[#3d2f2a]">
                 Consulter les tarifs et les stocks sur Amazon
               </div>
@@ -473,7 +473,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <div className="space-y-1 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#e05238]">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Dossier d&apos;Atelier Recommandé</span>
+              <span>Guide d&apos;Achat Recommandé</span>
             </div>
             <h4 className="titre font-bold text-base sm:text-lg text-[#241b16]">
               {relatedGuides[0].title}
@@ -519,7 +519,7 @@ export default async function ProductDetailPage({ params }: Props) {
               >
                 <div>
                   <span className="text-[11px] font-semibold text-[#e05d44] uppercase tracking-wider block mb-1">
-                    Dossier d&apos;Atelier
+                    Guide d&apos;Achat
                   </span>
                   <h3 className="titre font-bold text-base text-[#3d2f2a] group-hover:text-[#e05d44] transition-colors leading-snug mb-2">
                     <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>

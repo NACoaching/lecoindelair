@@ -19,7 +19,7 @@ export async function GET() {
       full += `- **Marque** : ${p.brand}\n`;
       full += `- **URL Canonique** : ${SITE_CONFIG.domain}/${p.slug}\n`;
       full += `- **Budget indicatif** : ${p.priceIndication}\n`;
-      full += `- **Note atelier** : ${p.rating}/5 (${p.reviewCount} retours d'expérience)\n`;
+      full += `- **Note technique** : ${p.rating}/5 (${p.reviewCount} retours d'expérience)\n`;
       full += `- **Description** : ${p.description}\n\n`;
 
       if (p.pros && p.pros.length > 0) {
@@ -42,7 +42,7 @@ export async function GET() {
   });
 
   full += '===================================================\n';
-  full += "## GUIDES ET COMPARATIFS D'ATELIER DÉTAILLÉS\n";
+  full += "## GUIDES ET COMPARATIFS CLIMAT DÉTAILLÉS\n";
   full += '===================================================\n\n';
 
     guides.forEach((g) => {

@@ -9,7 +9,7 @@ export default function AffiliateDisclaimer() {
         <Info className="w-3.5 h-3.5" />
       </div>
       <p className="leading-relaxed">
-        <strong className="text-[#3d2f2a]">Transparence & sélection :</strong> {SITE_CONFIG.name} participe au Programme Partenaires d&apos;Amazon EU. Lorsque vous commandez via nos liens recommandés, nous pouvons percevoir une commission d&apos;affiliation sans aucun surcoût pour vous. Ce soutien nous aide à financer l&apos;analyse des fiches fabricants, la comparaison des caractéristiques techniques et la rédaction de guides clairs pour vos projets créatifs.
+        <strong className="text-[#3d2f2a]">Transparence & sélection :</strong> {SITE_CONFIG.name} participe au Programme Partenaires d&apos;Amazon EU. Lorsque vous commandez via nos liens recommandés, nous pouvons percevoir une commission d&apos;affiliation sans aucun surcoût pour vous. Ce soutien nous aide à financer l&apos;analyse des fiches fabricants, la comparaison des caractéristiques techniques et la rédaction de guides clairs pour préserver la qualité de votre air intérieur.
       </p>
     </div>
   );

@@ -128,7 +128,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold text-[#8c786c] uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-[#e05238]" />
-                <span>Recherches populaires en atelier :</span>
+                <span>Recherches populaires :</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {quickPills.map((pill) => (
@@ -145,7 +145,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
               <div className="pt-4 border-t border-[#eadfd3]">
                 <p className="text-xs text-[#8c786c]">
-                  42 références d&apos;atelier et 6 rayons créatifs disponibles.
+                  20 références testées et 5 rayons climat disponibles.
                 </p>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {matchingCategories.length > 0 && (
                 <div className="space-y-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c786c]">
-                    Rayon créatif correspondant :
+                    Rayon correspondant :
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {matchingCategories.map((c) => (

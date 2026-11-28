@@ -15,13 +15,13 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
 
   return (
     <aside
-      aria-label="Le Choix N°1 de l'Atelier"
+      aria-label="Le Choix N°1 de la Rédaction"
       className="relative rounded-[2.5rem] p-6 sm:p-8 bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-white border-2 border-amber-300 shadow-lg shadow-orange-500/5 my-8 overflow-hidden"
     >
       {/* Decorative top ribbon */}
       <div className="absolute top-0 right-0 bg-gradient-to-l from-[#e05238] to-amber-500 text-white text-[11px] font-extrabold uppercase tracking-wider py-1.5 px-6 rounded-bl-2xl shadow-xs flex items-center gap-1.5">
         <Award className="w-3.5 h-3.5" />
-        <span>Le Choix N°1 de l&apos;Atelier</span>
+        <span>Le Choix N°1 de la Rédaction</span>
       </div>
 
       <div className="flex items-center gap-2 mb-4 pt-1 sm:pt-0">
