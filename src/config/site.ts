@@ -11,10 +11,9 @@ export const SITE_CONFIG = {
     "Guides d'achat indépendants, comparatifs précis et bancs d'essai pour assainir votre maison : déshumidificateurs à compresseur et adsorption, hygromètres connectés, séchoirs à linge, traitements anti-moisissures et purificateurs d'air HEPA.",
 
   // Identité éditoriale (E-E-A-T)
-  author: "L'Équipe du Coin de l'Air",
-  authorRole: "Pôle Éditorial Climat Intérieur & Tests Matériel",
-  authorBio:
-    "Collectif indépendant de spécialistes de l'assainissement de l'habitat et de la qualité de l'air intérieur, dédié aux bancs d'essai rigoureux des déshumidificateurs, sondes de mesure et solutions anti-moisissures pour vivre dans un intérieur sain et préservé.",
+  author: "David Mercier",
+  authorRole: "Spécialiste Climat Intérieur & Assainissement Habitat",
+  authorBio: "Technicien en environnement intérieur et assainissement de l'habitat depuis plus de 8 ans. David teste et compare déshumidificateurs, sondes hygrométriques et purificateurs pour assainir durablement la maison sans surconsommation.",
   publisher: "Le Coin de l'Air Média",
   foundingYear: 2026,
 
