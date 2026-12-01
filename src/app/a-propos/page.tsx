@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { categories } from "@/lib/data";
+import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 
 export const metadata: Metadata = {
   title: `À Propos & Méthodologie Climat Intérieur | ${SITE_CONFIG.name}`,
@@ -186,6 +187,9 @@ export default function AProposPage() {
             </div>
           </div>
         </div>
+
+        {/* Transparence & Affiliation Amazon */}
+        <AffiliateDisclaimer />
 
         {/* CTA Rayons et Guides */}
         <div className="bandeau-doux rounded-[2.5rem] p-8 text-center space-y-4 border border-[#e2e8f0]">

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { products } from "@/lib/data";
 import { Product } from "@/lib/types";
+import { buildAmazonAffiliateUrl } from "@/config/affiliate";
 
 interface QuizState {
   room: string;
@@ -427,9 +428,9 @@ export default function AirQuiz() {
                         {product.priceIndication}
                       </span>
                       <a
-                        href={product.affiliateUrl}
+                        href={buildAmazonAffiliateUrl(product.affiliateUrl)}
                         target="_blank"
-                        rel="nofollow noopener noreferrer"
+                        rel="nofollow sponsored noopener noreferrer"
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-white text-xs font-bold hover:brightness-105 transition-all shadow-2xs"
                       >
                         <span>Voir l&apos;offre</span>
