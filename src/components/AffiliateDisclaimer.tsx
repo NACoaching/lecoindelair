@@ -9,7 +9,7 @@ export default function AffiliateDisclaimer() {
         <Info className="w-3.5 h-3.5" />
       </div>
       <p className="leading-relaxed">
-        <strong className="text-[#3d2f2a]">Transparence & sélection :</strong> {SITE_CONFIG.name} participe au Programme Partenaires d&apos;Amazon EU. Lorsque vous commandez via nos liens recommandés, nous pouvons percevoir une commission d&apos;affiliation sans aucun surcoût pour vous. Ce soutien nous aide à financer l&apos;analyse des fiches fabricants, la comparaison des caractéristiques techniques et la rédaction de guides clairs pour préserver la qualité de votre air intérieur.
+        <strong className="text-[#3d2f2a]">Transparence &amp; affiliation :</strong> En tant que Partenaire Amazon, {SITE_CONFIG.name} réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour vous. Ce soutien nous aide à financer l&apos;analyse des fiches fabricants, la comparaison des caractéristiques techniques et la rédaction de guides clairs pour préserver la qualité de votre air intérieur. Les prix et disponibilités indiqués restent indicatifs et susceptibles d&apos;évoluer sur Amazon.fr.
       </p>
     </div>
   );
