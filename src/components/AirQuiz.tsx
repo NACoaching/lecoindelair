@@ -393,10 +393,7 @@ export default function AirQuiz() {
                     <span className="text-[#0284c7]">
                       {idx === 0 ? "🥇 Choix n°1 Recommandé" : idx === 1 ? "🥈 Alternative Économique" : "🥉 Solution Spécifique"}
                     </span>
-                    <span className="text-[#f59e0b] flex items-center gap-0.5">
-                      <Star className="w-3 h-3 fill-current" />
-                      {product.rating}
-                    </span>
+
                   </div>
 
                   {/* Photo produit */}

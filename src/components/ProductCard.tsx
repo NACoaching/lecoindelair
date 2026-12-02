@@ -39,14 +39,14 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
       {/* Content */}
       <div className="p-6 flex-1 flex flex-col justify-between bg-white">
         <div>
-          {/* Brand & Rating */}
+          {/* Brand & Subcategory */}
           <div className="flex items-center justify-between text-xs mb-2">
             <span className="font-extrabold uppercase tracking-wider text-[#e05238]">{product.brand}</span>
-            <div className="flex items-center gap-1 text-amber-500 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/60">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span className="text-[#241b16]">{product.rating}</span>
-              <span className="text-[#8c786c] text-[10px]">({product.reviewCount.toLocaleString("fr-FR")})</span>
-            </div>
+            {product.subCategoryLabel && (
+              <span className="text-[10px] font-semibold text-[#5a493e] bg-[#fcf9f5] px-2.5 py-0.5 rounded-full border border-[#eadfd3]">
+                {product.subCategoryLabel}
+              </span>
+            )}
           </div>
 
           {/* Title */}
