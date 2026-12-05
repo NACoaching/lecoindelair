@@ -31,15 +31,34 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+function truncateMeta(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\s]+$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre banc d'essai complet, points forts, caractéristiques et budget indicatif (${product.priceIndication}).`;
+  const suffix = " : Avis & Test";
+  const maxNameLen = 46 - suffix.length;
+  const shortName =
+    product.title.length <= maxNameLen
+      ? product.title
+      : truncateMeta(product.title, maxNameLen);
+  const seoTitle = `${shortName}${suffix}`;
+
+  const rawDesc = `${product.title} (${product.brand}) : banc d'essai, points forts, fiche technique et budget indicatif (${product.priceIndication}).`;
+  const cleanDesc = truncateMeta(rawDesc, 158);
+  const ogImg = product.imageUrl.startsWith("http")
+    ? product.imageUrl
+    : `${SITE_CONFIG.domain}${product.imageUrl}`;
 
   return {
-    title: `${product.title} : Avis, Test & Prix 2026 | ${SITE_CONFIG.name}`,
+    title: seoTitle,
     description: cleanDesc,
     keywords: [
       `${product.title} avis`,
@@ -53,15 +72,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `${SITE_CONFIG.domain}/${product.slug}`,
     },
     openGraph: {
-      title: `${product.title} : Avis & Test Complet | ${SITE_CONFIG.name}`,
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
       description: cleanDesc,
       url: `${SITE_CONFIG.domain}/${product.slug}`,
       siteName: SITE_CONFIG.name,
       images: [
         {
-          url: product.imageUrl.startsWith("http")
-            ? product.imageUrl
-            : `${SITE_CONFIG.domain}${product.imageUrl}`,
+          url: ogImg,
           alt: product.title,
         },
       ],
@@ -69,8 +86,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.title} - ${SITE_CONFIG.name}`,
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
       description: cleanDesc,
+      images: [ogImg],
     },
     robots: {
       index: true,
@@ -108,7 +126,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const rawSku = (product.amazonAsin || product.id || product.slug || "SKU").trim();
   const safeSku = rawSku.length > 50 ? rawSku.slice(0, 50).replace(/-+$/, "") : rawSku;
 
-  // JSON-LD Structured Data (Google Product Reviews & Merchant Listings Compliant)
+  // JSON-LD Structured Data (Google Product Reviews Compliant)
   const jsonLdProduct = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -123,8 +141,25 @@ export default async function ProductDetailPage({ params }: Props) {
       "@type": "Brand",
       name: product.brand,
     },
-
-
+    ...(product.rating
+      ? {
+          review: {
+            "@type": "Review",
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: product.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            author: {
+              "@type": "Person",
+              name: SITE_CONFIG.author,
+              url: `${SITE_CONFIG.domain}/a-propos`,
+            },
+            reviewBody: product.verdict,
+          },
+        }
+      : {}),
   };
 
   const jsonLdBreadcrumb = {
@@ -277,7 +312,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="bg-[#e4efe6] border border-[#cfe2d3] rounded-[2rem] p-6">
           <div className="flex items-center gap-2 font-bold text-[#4a7560] text-base mb-4 titre">
             <CheckCircle2 className="w-5 h-5 text-[#4a7560]" />
-            <h3>Ce que l&apos;on apprécie (Points Forts)</h3>
+            <h2>Ce que l&apos;on apprécie (Points Forts)</h2>
           </div>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#3d2f2a]">
             {product.pros.map((pro, i) => (
@@ -293,7 +328,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="bg-[#fdecea] border border-[#fbd4d0] rounded-[2rem] p-6">
           <div className="flex items-center gap-2 font-bold text-[#b42318] text-base mb-4 titre">
             <X className="w-5 h-5 text-[#b42318]" />
-            <h3>À prendre en compte (Limites)</h3>
+            <h2>À prendre en compte (Limites)</h2>
           </div>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#3d2f2a]">
             {product.cons.map((con, i) => (
@@ -307,26 +342,28 @@ export default async function ProductDetailPage({ params }: Props) {
       </div>
 
       {/* E-E-A-T Scorecard (Protocole d'Évaluation Technique) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#faf5ed] border-2 border-[#eadfd3]">
-        <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Prise en Main</div>
-          <div className="titre text-lg font-bold text-[#e05238]">9.6 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Ergonomie réelle</div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#f0f9ff] border-2 border-[#bae6fd]">
+        <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
+          <div className="text-[10px] font-bold uppercase text-[#64748b]">Note Rédaction</div>
+          <div className="titre text-lg font-bold text-[#0284c7]">
+            {product.rating.toFixed(1)} / 5
+          </div>
+          <div className="text-[10px] text-[#334155]">Évaluation technique</div>
         </div>
-        <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Matériaux</div>
-          <div className="titre text-lg font-bold text-[#e05238]">9.4 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Solidité & tenue</div>
+        <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
+          <div className="text-[10px] font-bold uppercase text-[#64748b]">Fabricant</div>
+          <div className="titre text-lg font-bold text-[#0f172a] truncate">{product.brand}</div>
+          <div className="text-[10px] text-[#334155]">Marque vérifiée</div>
         </div>
-        <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Utilité / Prix</div>
-          <div className="titre text-lg font-bold text-[#e05238]">9.8 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Rentabilité usage</div>
+        <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
+          <div className="text-[10px] font-bold uppercase text-[#64748b]">Budget Indicatif</div>
+          <div className="titre text-lg font-bold text-[#0f172a]">{product.priceIndication}</div>
+          <div className="text-[10px] text-[#334155]">Estimation observée</div>
         </div>
-        <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Indépendance</div>
+        <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
+          <div className="text-[10px] font-bold uppercase text-[#64748b]">Indépendance</div>
           <div className="titre text-lg font-bold text-emerald-700">100%</div>
-          <div className="text-[10px] text-[#5a493e]">Banc d&apos;essai libre</div>
+          <div className="text-[10px] text-[#334155]">Banc d&apos;essai libre</div>
         </div>
       </div>
 
@@ -402,9 +439,9 @@ export default async function ProductDetailPage({ params }: Props) {
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Guide d&apos;Achat Recommandé</span>
             </div>
-            <h4 className="titre font-bold text-base sm:text-lg text-[#241b16]">
+            <h2 className="titre font-bold text-base sm:text-lg text-[#241b16]">
               {relatedGuides[0].title}
-            </h4>
+            </h2>
             <p className="text-xs text-[#5a493e] line-clamp-1">
               Retrouvez ce produit comparé face à ses alternatives dans notre guide d&apos;achat complet.
             </p>

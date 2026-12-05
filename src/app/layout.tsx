@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,16 +11,28 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-titre",
+});
+
+const DEFAULT_TITLE = "Le Coin de l'Air | Déshumidificateurs & Air Sain 2026";
+const DEFAULT_DESC =
+  "Guides d'achat indépendants et comparatifs pour assainir votre maison : déshumidificateurs, hygromètres, séchage du linge, anti-moisissures et HEPA.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   alternates: {
     canonical: "./",
   },
   title: {
-    default: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description: SITE_CONFIG.shortDescription,
+  description: DEFAULT_DESC,
   keywords: [
     "déshumidificateur",
     "déshumidificateur d air",
@@ -41,8 +53,22 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: SITE_CONFIG.domain,
     siteName: SITE_CONFIG.name,
-    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.shortDescription,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESC,
+    images: [
+      {
+        url: `${SITE_CONFIG.domain}/og-default.jpg`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.name} — Déshumidificateurs & Air Sain`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESC,
+    images: [`${SITE_CONFIG.domain}/og-default.jpg`],
   },
   robots: {
     index: true,
@@ -71,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${jakarta.variable}`}>
+    <html lang="fr" className={`${jakarta.variable} ${dmSerif.variable}`}>
       <head>
         {/* LLM & AI Search discovery */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
@@ -81,13 +107,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://m.media-amazon.com" />
         <link rel="preconnect" href="https://www.amazon.fr" />
         <link rel="dns-prefetch" href="https://www.amazon.fr" />
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-[#f8fafc] text-[#0f172a] craft-dot-pattern antialiased selection:bg-[#e0f2fe] selection:text-[#0284c7]">
         <Header />

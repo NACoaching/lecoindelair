@@ -2,11 +2,32 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
-export const metadata = {
-  title: `Mentions Légales & Contact | ${SITE_CONFIG.name}`,
-  description: `Informations légales, contact de l'éditeur et transparence sur le programme d'affiliation de ${SITE_CONFIG.name}.`,
+export const metadata: Metadata = {
+  title: "Mentions Légales, RGPD & Contact",
+  description:
+    "Informations légales, politique de confidentialité RGPD, contact éditeur et transparence affiliation Amazon de Le Coin de l'Air.",
+  alternates: {
+    canonical: `${SITE_CONFIG.domain}/mentions-legales`,
+  },
+  openGraph: {
+    title: `Mentions Légales, RGPD & Contact | ${SITE_CONFIG.name}`,
+    description:
+      "Informations légales, politique de confidentialité RGPD, contact éditeur et transparence affiliation Amazon de Le Coin de l'Air.",
+    url: `${SITE_CONFIG.domain}/mentions-legales`,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.domain}/og-default.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Mentions Légales, RGPD & Contact | ${SITE_CONFIG.name}`,
+    description:
+      "Informations légales, politique de confidentialité RGPD et transparence affiliation Amazon de Le Coin de l'Air.",
+    images: [`${SITE_CONFIG.domain}/og-default.jpg`],
+  },
 };
 
 export default function MentionsLegalesPage() {
@@ -57,13 +78,23 @@ export default function MentionsLegalesPage() {
           </p>
         </section>
 
-        <section className="pt-4 border-t border-[#e2e8f0]">
-          <h2 className="titre text-lg font-bold text-[#0f172a] mb-2">4. Données personnelles &amp; Cookies</h2>
+        <section id="confidentialite" className="pt-4 border-t border-[#e2e8f0] space-y-2">
+          <h2 className="titre text-lg font-bold text-[#0f172a] mb-2">4. Politique de Confidentialité, RGPD &amp; Cookies</h2>
           <p>
-            Le site ne collecte aucune donnée personnelle nominative à l&apos;insu de ses utilisateurs. Les informations envoyées via le formulaire de contact ne sont utilisées que pour répondre aux demandes et ne sont jamais cédées ni vendues à des tiers.
+            Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi Informatique et Libertés, <strong>{SITE_CONFIG.name}</strong> limite strictement la collecte de données personnelles.
           </p>
-          <p className="mt-2">
-            Les cookies éventuellement déposés servent uniquement à des fins de mesure d&apos;audience anonyme et au bon fonctionnement du tracking d&apos;affiliation des partenaires commerciaux. Vous pouvez configurer votre navigateur pour bloquer les cookies à tout moment sans altérer votre expérience de navigation.
+          <p>
+            <strong>Données collectées et finalité :</strong> Les informations transmises volontairement via le formulaire de contact (adresse email, message) sont utilisées exclusivement pour répondre à votre demande. Elles ne sont jamais cédées, louées ni vendues à des tiers et sont conservées au maximum 12 mois après le dernier échange.
+          </p>
+          <p>
+            <strong>Cookies et mesure d&apos;audience :</strong> La navigation sur le site peut s&apos;appuyer sur des outils de mesure d&apos;audience anonymisés et sur le suivi technique des liens d&apos;affiliation partenaires (Amazon.fr). Vous pouvez configurer votre navigateur à tout moment pour refuser ou supprimer les cookies sans bloquer l&apos;accès aux contenus.
+          </p>
+          <p>
+            <strong>Vos droits RGPD :</strong> Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation et d&apos;opposition concernant vos données personnelles. Pour exercer ces droits, contactez-nous à{" "}
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-[#0284c7] font-semibold hover:underline">
+              {SITE_CONFIG.contactEmail}
+            </a>
+            . Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).
           </p>
         </section>
 

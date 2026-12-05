@@ -5,11 +5,27 @@ import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Quiz Diagnostic Climat Intérieur : Trouver mon Déshumidificateur & Matériel d'Air Sain",
+  title: "Quiz Diagnostic : Trouver mon Appareil",
   description:
-    "Répondez à 4 questions pour trouver l'équipement idéal selon votre pièce (cave froide, buanderie, chambre), votre surface et vos contraintes acoustiques.",
+    "Répondez à 4 questions pour trouver l'équipement idéal selon votre pièce (cave froide, buanderie, chambre), votre surface et vos contraintes sonores.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/trouver-mon-appareil`,
+  },
+  openGraph: {
+    title: `Quiz Diagnostic : Trouver mon Appareil | ${SITE_CONFIG.name}`,
+    description:
+      "Répondez à 4 questions pour trouver l'équipement idéal selon votre pièce, votre surface et vos contraintes sonores.",
+    url: `${SITE_CONFIG.domain}/trouver-mon-appareil`,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.domain}/og-default.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Quiz Diagnostic : Trouver mon Appareil | ${SITE_CONFIG.name}`,
+    description:
+      "Répondez à 4 questions pour trouver l'équipement idéal selon votre pièce, votre surface et vos contraintes sonores.",
+    images: [`${SITE_CONFIG.domain}/og-default.jpg`],
   },
 };
 

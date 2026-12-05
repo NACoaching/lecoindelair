@@ -227,9 +227,9 @@ export default function AirQuiz() {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Assistant Diagnostic Climat Intérieur</span>
           </span>
-          <h2 className="titre text-2xl sm:text-4xl font-bold text-[#0f172a] tracking-tight">
+          <h1 className="titre text-2xl sm:text-4xl font-bold text-[#0f172a] tracking-tight">
             Trouver la Solution Idéale pour Votre Logement
-          </h2>
+          </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#64748b] leading-relaxed">
             Répondez à 4 questions simples. Notre moteur d&apos;analyse sélectionne l&apos;appareil ou le traitement adapté à votre configuration sans surconsommation.
           </p>
@@ -259,9 +259,9 @@ export default function AirQuiz() {
         {/* Étape 1 : Pièce & Problématique */}
         {step === 1 && (
           <div className="space-y-4 animate-fadeIn">
-            <h3 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
               Quelle pièce ou quelle problématique souhaitez-vous traiter ?
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {rooms.map((r) => (
                 <button
@@ -289,9 +289,9 @@ export default function AirQuiz() {
         {/* Étape 2 : Superficie */}
         {step === 2 && (
           <div className="space-y-4 animate-fadeIn">
-            <h3 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
               Quelle est la surface approximative de la zone ?
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 gap-3 max-w-xl mx-auto">
               {surfaces.map((s) => (
                 <button
@@ -315,9 +315,9 @@ export default function AirQuiz() {
         {/* Étape 3 : Contrainte */}
         {step === 3 && (
           <div className="space-y-4 animate-fadeIn">
-            <h3 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
               Quel est votre critère d&apos;usage prioritaire ?
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {priorities.map((p) => (
                 <button
@@ -343,9 +343,9 @@ export default function AirQuiz() {
         {/* Étape 4 : Budget */}
         {step === 4 && (
           <div className="space-y-4 animate-fadeIn">
-            <h3 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] text-center mb-6">
               Quel budget envisagez-vous pour cette solution ?
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {budgets.map((b) => (
                 <button

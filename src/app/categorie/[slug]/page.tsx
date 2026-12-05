@@ -33,23 +33,53 @@ export async function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
 }
 
+function truncateMeta(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\s]+$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) return {};
 
+  const fullTitleCandidate = `${category.name} : Guides & Tests 2026`;
+  const midTitleCandidate = `${category.name} : Comparatif 2026`;
+  const seoTitle =
+    fullTitleCandidate.length <= 46
+      ? fullTitleCandidate
+      : midTitleCandidate.length <= 46
+      ? midTitleCandidate
+      : truncateMeta(`${category.name} 2026`, 46);
+
+  const seoDesc = truncateMeta(category.description, 158);
+  const ogImg = category.heroImage
+    ? category.heroImage.startsWith("http")
+      ? category.heroImage
+      : `${SITE_CONFIG.domain}${category.heroImage}`
+    : `${SITE_CONFIG.domain}/og-default.jpg`;
+
   return {
-    title: `${category.name} : Matériel, Guides & Comparatifs 2026 | ${SITE_CONFIG.name}`,
-    description: category.description,
+    title: seoTitle,
+    description: seoDesc,
     alternates: {
       canonical: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
     },
     openGraph: {
-      title: `${category.name} - Bancs d'Essai & Comparatifs 2026 | ${SITE_CONFIG.name}`,
-      description: category.description,
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
+      description: seoDesc,
       url: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
       siteName: SITE_CONFIG.name,
       type: "website",
+      images: [{ url: ogImg, alt: category.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
+      description: seoDesc,
+      images: [ogImg],
     },
   };
 }
@@ -119,7 +149,7 @@ export default async function CategoryPage({ params }: Props) {
   };
 
   const accents = getCategoryAccent(category.slug);
-  const heroImageSrc = category.heroImage || "/hero-bg.jpg";
+  const heroImageSrc = category.heroImage || "/hero-bg.webp";
   const faqs = (categoryFaqsData as Record<string, any>)[category.slug] || [];
 
   const jsonLd = {

@@ -49,11 +49,11 @@ export default function CategoryFAQ({ categoryName, faqs }: CategoryFAQProps) {
           <HelpCircle className="w-4 h-4" />
         </div>
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#e05238]">
-            Questions fréquentes sur ce rayon
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284c7]">
+            Questions fréquentes
           </span>
-          <h2 className="titre text-2xl sm:text-3xl font-bold text-[#241b16]">
-            Tout savoir pour bien débuter en {categoryName}
+          <h2 className="titre text-2xl sm:text-3xl font-bold text-[#0f172a]">
+            FAQ : {categoryName}
           </h2>
         </div>
       </div>

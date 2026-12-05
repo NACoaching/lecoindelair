@@ -8,7 +8,7 @@
     "icon": "Droplets",
     "badgeColor": "blue",
     "tagline": "Compresseurs silencieux, adsorption pour caves froides & drainage continu",
-    "heroImage": "/products/delonghi-tasciugo-aria-dry-dex216f.jpg",
+    "heroImage": "/products/delonghi-tasciugo-aria-dry-dex216f.webp",
     "subCategories": [
       {
         "id": "tous",
@@ -44,7 +44,7 @@
     "icon": "Activity",
     "badgeColor": "sky",
     "tagline": "Hygromètres connectés, alertes smartphone & testeurs d'humidité murale",
-    "heroImage": "/products/govee-capteur-humidite-wifi-h5179.jpg",
+    "heroImage": "/products/govee-capteur-humidite-wifi-h5179.webp",
     "subCategories": [
       {
         "id": "tous",
@@ -80,7 +80,7 @@
     "icon": "Wind",
     "badgeColor": "cyan",
     "tagline": "Étendoirs chauffants, séchage rapide en appartement & gel de silice",
-    "heroImage": "/products/innovagoods-etendoir-electrique-chauffant-pliable.jpg",
+    "heroImage": "/products/innovagoods-etendoir-electrique-chauffant-pliable.webp",
     "subCategories": [
       {
         "id": "tous",
@@ -116,7 +116,7 @@
     "icon": "ShieldCheck",
     "badgeColor": "emerald",
     "tagline": "Fongicides sans chlore, peintures isolantes & barrières anti-condensation",
-    "heroImage": "/products/arcane-industries-peinture-thermique-anti-condensation.jpg",
+    "heroImage": "/products/arcane-industries-peinture-thermique-anti-condensation.webp",
     "subCategories": [
       {
         "id": "tous",
@@ -152,7 +152,7 @@
     "icon": "Fan",
     "badgeColor": "indigo",
     "tagline": "Filtres True HEPA H13, neutralisation des spores fongiques & combinés 2-en-1",
-    "heroImage": "/products/levoit-core-300s-purificateur-air-connecte-true-hepa.jpg",
+    "heroImage": "/products/levoit-core-300s-purificateur-air-connecte-true-hepa.webp",
     "subCategories": [
       {
         "id": "tous",

@@ -35,31 +35,48 @@ export async function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
 
+function truncateMeta(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\s]+$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
 
+  const rawTitle = (guide.seoTitle || guide.title)
+    .replace(/\s*\|\s*Le Coin de l'Air\s*$/i, "")
+    .trim();
+  const seoTitle = truncateMeta(rawTitle, 46);
+  const seoDesc = truncateMeta(guide.seoDescription || guide.excerpt, 158);
+  const ogImg = guide.featuredImageUrl.startsWith("http")
+    ? guide.featuredImageUrl
+    : `${SITE_CONFIG.domain}${guide.featuredImageUrl}`;
+
   return {
-    title: guide.seoTitle || `${guide.title} | ${SITE_CONFIG.name}`,
-    description: guide.seoDescription || guide.excerpt,
+    title: seoTitle,
+    description: seoDesc,
     alternates: {
       canonical: `${SITE_CONFIG.domain}/guides/${guide.slug}`,
     },
     openGraph: {
-      title: guide.seoTitle || guide.title,
-      description: guide.seoDescription || guide.excerpt,
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
+      description: seoDesc,
       url: `${SITE_CONFIG.domain}/guides/${guide.slug}`,
       siteName: SITE_CONFIG.name,
-      images: [{ url: guide.featuredImageUrl }],
+      images: [{ url: ogImg, alt: guide.title }],
       type: "article",
       publishedTime: guide.publishedAt,
       modifiedTime: guide.updatedAt || guide.publishedAt,
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.seoTitle || guide.title,
-      description: guide.seoDescription || guide.excerpt,
+      title: `${seoTitle} | ${SITE_CONFIG.name}`,
+      description: seoDesc,
+      images: [ogImg],
     },
   };
 }
@@ -107,13 +124,17 @@ export default async function GuideDetailPage({ params }: Props) {
     }
   };
 
+  const fullGuideImg = guide.featuredImageUrl.startsWith("http")
+    ? guide.featuredImageUrl
+    : `${SITE_CONFIG.domain}${guide.featuredImageUrl}`;
+
   // JSON-LD Structured Data (Article)
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.seoTitle || guide.title,
     description: guide.seoDescription || guide.excerpt,
-    image: [guide.featuredImageUrl],
+    image: [fullGuideImg],
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt || guide.publishedAt,
     author: {
@@ -168,23 +189,9 @@ export default async function GuideDetailPage({ params }: Props) {
     ],
   };
 
-  // JSON-LD Structured Data (FAQPage)
-  const jsonLdFaq = guide.faqs && guide.faqs.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: guide.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  } : null;
-
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-      {/* Schema.org Structured Data */}
+      {/* Schema.org Structured Data (FAQPage is emitted by CategoryFAQ below) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
@@ -193,12 +200,6 @@ export default async function GuideDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
-      {jsonLdFaq && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
-        />
-      )}
 
       {/* Breadcrumb */}
       <nav aria-label="Fil d'Ariane" className="flex items-center gap-2 text-xs text-[#8c786c] flex-wrap">

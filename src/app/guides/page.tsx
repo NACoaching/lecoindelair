@@ -19,11 +19,27 @@ import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Guides d'Achat & Comparatifs Climat Intérieur 2026 | ${SITE_CONFIG.name}`,
+  title: "Guides d'Achat & Comparatifs Climat 2026",
   description:
-    "Comparatifs d'experts et guides pas-à-pas pour assainir votre intérieur : déshumidificateurs à compresseur et adsorption pour caves froides, séchage rapide du linge, hygromètres connectés et anti-moisissures.",
+    "Comparatifs et guides pratiques pour assainir votre maison : déshumidificateurs, séchage du linge, hygromètres connectés, anti-moisissures et HEPA.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/guides`,
+  },
+  openGraph: {
+    title: `Guides d'Achat & Comparatifs Climat 2026 | ${SITE_CONFIG.name}`,
+    description:
+      "Comparatifs et guides pratiques pour assainir votre maison : déshumidificateurs, séchage du linge, hygromètres connectés, anti-moisissures et HEPA.",
+    url: `${SITE_CONFIG.domain}/guides`,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.domain}/og-default.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Guides d'Achat & Comparatifs Climat 2026 | ${SITE_CONFIG.name}`,
+    description:
+      "Comparatifs et guides pratiques pour assainir votre maison : déshumidificateurs, séchage du linge, hygromètres connectés et anti-moisissures.",
+    images: [`${SITE_CONFIG.domain}/og-default.jpg`],
   },
 };
 

@@ -20,11 +20,27 @@ import { categories } from "@/lib/data";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 
 export const metadata: Metadata = {
-  title: `À Propos & Méthodologie Climat Intérieur | ${SITE_CONFIG.name}`,
+  title: "À Propos & Méthodologie Climat Intérieur",
   description:
-    `Découvrez l'histoire de ${SITE_CONFIG.name}, notre protocole d'analyse des déshumidificateurs et les 4 critères appliqués par notre équipe pour assainir durablement l'habitat.`,
+    "Découvrez Le Coin de l'Air, notre protocole d'essai des déshumidificateurs et nos 4 critères indépendants pour assainir durablement l'habitat.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/a-propos`,
+  },
+  openGraph: {
+    title: `À Propos & Méthodologie Climat Intérieur | ${SITE_CONFIG.name}`,
+    description:
+      "Découvrez Le Coin de l'Air, notre protocole d'essai des déshumidificateurs et nos 4 critères indépendants pour assainir durablement l'habitat.",
+    url: `${SITE_CONFIG.domain}/a-propos`,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.domain}/og-default.jpg`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `À Propos & Méthodologie | ${SITE_CONFIG.name}`,
+    description:
+      "Découvrez Le Coin de l'Air, notre protocole d'essai des déshumidificateurs et nos 4 critères indépendants.",
+    images: [`${SITE_CONFIG.domain}/og-default.jpg`],
   },
 };
 

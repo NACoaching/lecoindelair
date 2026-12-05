@@ -7,59 +7,73 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.domain;
 
-  const staticPages = [
+  const parseDate = (d?: string): Date => (d ? new Date(d) : new Date("2026-11-28"));
+
+  const latestGuideDate = guides.reduce((max, g) => {
+    const d = parseDate(g.updatedAt || g.publishedAt);
+    return d > max ? d : max;
+  }, new Date("2026-11-28"));
+
+  const latestProductDate = products.reduce((max, p) => {
+    const d = parseDate(p.updatedAt);
+    return d > max ? d : max;
+  }, new Date("2026-11-20"));
+
+  const siteLastMod = latestGuideDate > latestProductDate ? latestGuideDate : latestProductDate;
+
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
+      lastModified: siteLastMod,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/trouver-mon-appareil`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      lastModified: latestProductDate,
+      changeFrequency: "monthly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/guides`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      lastModified: latestGuideDate,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/a-propos`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/mentions-legales`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
 
-  const productPages = products.map((p) => ({
-    url: `${baseUrl}/${p.slug}`,
-    lastModified: new Date(p.updatedAt || Date.now()),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  const guidePages = guides.map((g) => ({
+  const guidePages: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${baseUrl}/guides/${g.slug}`,
-    lastModified: new Date(g.updatedAt || Date.now()),
-    changeFrequency: "weekly" as const,
+    lastModified: parseDate(g.updatedAt || g.publishedAt),
+    changeFrequency: "monthly",
     priority: 0.85,
   }));
 
-  const categoryPages = categories.map((c) => ({
-    url: `${baseUrl}/categorie/${c.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
+  const categoryPages: MetadataRoute.Sitemap = categories.map((c) => {
+    const catDates = [
+      ...products.filter((p) => p.categorySlug === c.slug).map((p) => parseDate(p.updatedAt)),
+      ...guides.filter((g) => g.categorySlug === c.slug).map((g) => parseDate(g.updatedAt || g.publishedAt)),
+    ];
+    const catLastMod = catDates.reduce((max, d) => (d > max ? d : max), siteLastMod);
+    return {
+      url: `${baseUrl}/categorie/${c.slug}`,
+      lastModified: catLastMod,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    };
+  });
 
   // Focus SEO 100% sur Guides et Catégories piliers
   return [...staticPages, ...guidePages, ...categoryPages];

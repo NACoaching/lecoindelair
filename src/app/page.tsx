@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { products, guides, categories } from "@/lib/data";
+import { SITE_CONFIG } from "@/config/site";
 import ProductCard from "@/components/ProductCard";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import CraftDoodles from "@/components/CraftDoodles";
@@ -115,8 +116,49 @@ export default function HomePage() {
     }
   };
 
+  const jsonLdHome = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.domain}/#website`,
+        url: SITE_CONFIG.domain,
+        name: SITE_CONFIG.name,
+        description: SITE_CONFIG.shortDescription,
+        inLanguage: "fr-FR",
+        publisher: {
+          "@id": `${SITE_CONFIG.domain}/#organization`,
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_CONFIG.domain}/#organization`,
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.domain,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.domain}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        description: SITE_CONFIG.shortDescription,
+        foundingDate: String(SITE_CONFIG.foundingYear),
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: SITE_CONFIG.contactEmail,
+          availableLanguage: ["French"],
+        },
+      },
+    ],
+  };
+
   return (
     <div className="relative space-y-8 sm:space-y-12 pb-20 craft-dot-pattern overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHome) }}
+      />
       {/* Autocollants / Doodles SVG sur les côtés */}
       <CraftDoodles />
 
@@ -256,7 +298,7 @@ export default function HomePage() {
               Nos Rayons Thématiques
             </span>
             <h2 className="titre text-2xl sm:text-4xl font-bold text-[#0f172a] mt-1">
-              Les 5 Rayons d&apos;Assainissement de l&apos;Habitat
+              Les {categories.length} Rayons d&apos;Assainissement de l&apos;Habitat
             </h2>
           </div>
           <Link
