@@ -75,6 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  // Focus SEO 100% sur Guides et Catégories piliers
-  return [...staticPages, ...guidePages, ...categoryPages];
+  const productPages: MetadataRoute.Sitemap = products.map((p) => ({
+    url: `${baseUrl}/${p.slug}`,
+    lastModified: parseDate(p.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...guidePages, ...categoryPages, ...productPages];
 }
