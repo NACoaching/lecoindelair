@@ -68,14 +68,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [query]);
 
   const quickPills = [
-    "Stickers",
-    "Washi tape",
-    "Papier 30x30",
-    "Aquarelle",
-    "Feutres à alcool",
-    "Argile sans cuisson",
-    "Gouges",
-    "Sizzix",
+    "Déshumidificateur",
+    "Cave froide",
+    "Hygromètre",
+    "HEPA",
+    "Anti-moisissure",
+    "Séchoir linge",
+    "Meaco",
+    "Trotec",
   ];
 
   if (!isOpen) return null;
@@ -86,35 +86,35 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl border-2 border-[#eadfd3] shadow-2xl overflow-hidden z-10 flex flex-col max-h-[80vh]">
+      <div className="relative w-full max-w-2xl bg-white rounded-3xl border-2 border-[#e2e8f0] shadow-2xl overflow-hidden z-10 flex flex-col max-h-[80vh]">
         {/* Search Header Input */}
-        <div className="p-4 sm:p-5 border-b border-[#eadfd3] flex items-center gap-3 bg-[#faf5ed]">
-          <Search className="w-5 h-5 text-[#e05238] shrink-0" />
+        <div className="p-4 sm:p-5 border-b border-[#e2e8f0] flex items-center gap-3 bg-[#f8fafc]">
+          <Search className="w-5 h-5 text-[#0284c7] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher du matériel, un papier, une marque (ex: stickers, Cotman, Cricut...)"
-            className="w-full bg-transparent text-sm sm:text-base font-semibold text-[#241b16] placeholder-[#8c786c] outline-hidden"
+            placeholder="Rechercher un appareil, un problème, une marque (ex: Meaco, cave, HEPA...)"
+            className="w-full bg-transparent text-sm sm:text-base font-semibold text-[#0f172a] placeholder-[#64748b] outline-hidden"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="p-1 rounded-full hover:bg-white text-[#8c786c] hover:text-[#241b16]"
+              className="p-1 rounded-full hover:bg-white text-[#64748b] hover:text-[#0f172a]"
             >
               <X className="w-4 h-4" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-[#8c786c] bg-white border border-[#eadfd3] rounded-md shadow-2xs">
+            <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-[#64748b] bg-white border border-[#e2e8f0] rounded-md shadow-2xs">
               ESC
             </kbd>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-orange-100 text-[#5a493e] hover:text-[#e05238] transition-colors"
+            className="p-1.5 rounded-full hover:bg-sky-100 text-[#334155] hover:text-[#0284c7] transition-colors"
             aria-label="Fermer"
           >
             <X className="w-5 h-5" />
@@ -126,8 +126,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           {/* Default Suggestions when input is empty */}
           {!query && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#8c786c] uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#e05238]" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#64748b] uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
                 <span>Recherches populaires :</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -136,16 +136,16 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     key={pill}
                     type="button"
                     onClick={() => setQuery(pill)}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#faf5ed] border border-[#eadfd3] text-[#241b16] hover:bg-[#e05238] hover:text-white hover:border-[#e05238] transition-all cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] hover:bg-[#0284c7] hover:text-white hover:border-[#0284c7] transition-all cursor-pointer"
                   >
                     {pill}
                   </button>
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-[#eadfd3]">
-                <p className="text-xs text-[#8c786c]">
-                  20 références testées et 5 rayons climat disponibles.
+              <div className="pt-4 border-t border-[#e2e8f0]">
+                <p className="text-xs text-[#64748b]">
+                  {products.length} références analysées et {categories.length} rayons climat disponibles.
                 </p>
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {/* Matching Categories */}
               {matchingCategories.length > 0 && (
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c786c]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                     Rayon correspondant :
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -166,13 +166,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         key={c.id}
                         href={`/categorie/${c.slug}`}
                         onClick={onClose}
-                        className="p-3 rounded-2xl bg-orange-50/60 border border-orange-200/80 flex items-center justify-between text-xs font-bold text-[#241b16] hover:bg-orange-100 transition-colors"
+                        className="p-3 rounded-2xl bg-sky-50/70 border border-sky-200/80 flex items-center justify-between text-xs font-bold text-[#0f172a] hover:bg-sky-100 transition-colors"
                       >
                         <div className="flex items-center gap-2">
-                          <Tag className="w-3.5 h-3.5 text-[#e05238]" />
+                          <Tag className="w-3.5 h-3.5 text-[#0284c7]" />
                           <span>{c.name}</span>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#e05238]" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#0284c7]" />
                       </Link>
                     ))}
                   </div>
@@ -182,7 +182,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {/* Matching Products */}
               {filteredProducts.length > 0 ? (
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c786c]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                     Produits ({filteredProducts.length}) :
                   </span>
                   <div className="space-y-2">
@@ -191,10 +191,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         key={p.id}
                         href={`/${p.slug}`}
                         onClick={onClose}
-                        className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl hover:bg-[#faf5ed] border border-transparent hover:border-[#eadfd3] transition-all group"
+                        className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl hover:bg-[#f8fafc] border border-transparent hover:border-[#e2e8f0] transition-all group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white border border-[#eadfd3] shrink-0">
+                          <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white border border-[#e2e8f0] shrink-0">
                             <Image
                               src={p.imageUrl}
                               alt={p.title}
@@ -205,29 +205,29 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-black uppercase text-[#e05238] tracking-wider">
+                              <span className="text-[10px] font-black uppercase text-[#0284c7] tracking-wider">
                                 {p.brand}
                               </span>
                               {p.subCategoryLabel && (
-                                <span className="text-[10px] px-2 py-0.2 rounded-full bg-[#f4ebe1] text-[#5a493e] hidden sm:inline">
+                                <span className="text-[10px] px-2 py-0.2 rounded-full bg-[#f1f5f9] text-[#334155] hidden sm:inline">
                                   {p.subCategoryLabel}
                                 </span>
                               )}
                             </div>
-                            <h4 className="titre font-bold text-xs sm:text-sm text-[#241b16] truncate group-hover:text-[#e05238] transition-colors">
+                            <p className="titre font-bold text-xs sm:text-sm text-[#0f172a] truncate group-hover:text-[#0284c7] transition-colors">
                               {p.title}
-                            </h4>
-                            <p className="text-[11px] text-[#5a493e] line-clamp-1">
+                            </p>
+                            <p className="text-[11px] text-[#64748b] line-clamp-1">
                               {p.tagline}
                             </p>
                           </div>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-bold text-[#241b16] block">
+                          <span className="text-xs font-bold text-[#0f172a] block">
                             {p.priceIndication}
                           </span>
-                          <span className="text-[10px] font-semibold text-[#e05238] group-hover:underline flex items-center justify-end gap-0.5">
+                          <span className="text-[10px] font-semibold text-[#0284c7] group-hover:underline flex items-center justify-end gap-0.5">
                             <span>Voir le test</span>
                             <ArrowRight className="w-3 h-3" />
                           </span>
@@ -238,12 +238,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </div>
               ) : (
                 matchingCategories.length === 0 && (
-                  <div className="py-8 text-center text-[#5a493e] space-y-2">
+                  <div className="py-8 text-center text-[#334155] space-y-2">
                     <p className="text-sm font-semibold">
                       Aucun article trouvé pour &quot;{query}&quot;.
                     </p>
-                    <p className="text-xs text-[#8c786c]">
-                      Essayez un terme plus général comme &quot;stickers&quot;, &quot;argile&quot;, &quot;papier&quot; ou &quot;feutres&quot;.
+                    <p className="text-xs text-[#64748b]">
+                      Essayez un terme plus général comme &quot;déshumidificateur&quot;, &quot;hygromètre&quot;, &quot;HEPA&quot; ou &quot;moisissure&quot;.
                     </p>
                   </div>
                 )

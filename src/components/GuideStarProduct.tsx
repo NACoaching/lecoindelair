@@ -63,11 +63,11 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
               </span>
             </div>
 
-            <h3 className="titre text-xl sm:text-2xl font-bold text-[#241b16] leading-snug">
+            <p className="titre text-xl sm:text-2xl font-bold text-[#241b16] leading-snug">
               <Link href={`/${product.slug}`} className="hover:text-[#e05238] transition-colors">
                 {product.title}
               </Link>
-            </h3>
+            </p>
 
             <p className="text-xs sm:text-sm text-[#5a493e] mt-1.5 leading-relaxed line-clamp-2">
               {product.tagline}

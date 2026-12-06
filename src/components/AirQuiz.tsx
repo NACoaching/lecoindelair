@@ -373,9 +373,9 @@ export default function AirQuiz() {
           <div className="space-y-8 animate-fadeIn">
             <div className="text-center bg-[#f0f9ff] p-5 rounded-2xl border border-[#bae6fd]">
               <span className="text-2xl">🎯</span>
-              <h3 className="titre text-xl sm:text-2xl font-bold text-[#0369a1] mt-1">
+              <h2 className="titre text-xl sm:text-2xl font-bold text-[#0369a1] mt-1">
                 Votre Sélection Climat &amp; Assainissement Recommandée
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#334155] mt-1">
                 Sélection optimisée selon vos contraintes de pièce, de surface et de niveau sonore.
               </p>
@@ -412,9 +412,9 @@ export default function AirQuiz() {
                       <p className="text-[11px] font-bold text-[#0284c7] uppercase tracking-wider">
                         {product.brand}
                       </p>
-                      <h4 className="font-bold text-xs sm:text-sm text-[#0f172a] line-clamp-2 mt-0.5">
+                      <h3 className="font-bold text-xs sm:text-sm text-[#0f172a] line-clamp-2 mt-0.5">
                         {product.title}
-                      </h4>
+                      </h3>
                       <p className="text-xs text-[#64748b] mt-1 line-clamp-2">
                         {product.tagline}
                       </p>

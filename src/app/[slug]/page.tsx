@@ -439,9 +439,9 @@ export default async function ProductDetailPage({ params }: Props) {
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Guide d&apos;Achat Recommandé</span>
             </div>
-            <h2 className="titre font-bold text-base sm:text-lg text-[#241b16]">
+            <p className="titre font-bold text-base sm:text-lg text-[#241b16]">
               {relatedGuides[0].title}
-            </h2>
+            </p>
             <p className="text-xs text-[#5a493e] line-clamp-1">
               Retrouvez ce produit comparé face à ses alternatives dans notre guide d&apos;achat complet.
             </p>
