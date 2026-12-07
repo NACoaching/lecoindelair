@@ -16,6 +16,7 @@ import {
   Search,
   ChevronRight,
   ChevronLeft,
+  ShoppingBag,
 } from "lucide-react";
 import SearchModal from "./SearchModal";
 
@@ -78,7 +79,7 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] py-1.5 pl-2.5 pr-4 text-white no-underline shrink-0 transition-all hover:brightness-105 shadow-md border border-[#38bdf8]/40 group"
+          className="flex items-center gap-2 sm:gap-2.5 rounded-full bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#0ea5e9] py-1.5 pl-2 pr-3.5 sm:pl-2.5 sm:pr-4 text-white no-underline shrink-0 transition-all hover:brightness-105 shadow-md border border-[#38bdf8]/40 group"
           aria-label="Le Coin de l'Air"
         >
           <div className="relative w-7 h-7 sm:w-8 sm:h-8 shrink-0 flex items-center justify-center transition-transform group-hover:scale-105 bg-white/20 rounded-full p-1 border border-white/30">
@@ -120,14 +121,23 @@ export default function Header() {
 
         {/* Right Action Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Boutique Quick Jump on Mobile */}
+          <Link
+            href="/#rayons"
+            className="hidden min-[360px]:inline-flex md:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#e0f2fe] border border-sky-300/80 text-[#0369a1] hover:bg-[#bae6fd] transition-all shadow-2xs text-xs font-extrabold shrink-0"
+          >
+            <ShoppingBag className="w-3.5 h-3.5 text-[#0284c7] shrink-0" />
+            <span>Boutique</span>
+          </Link>
+
           {/* Quick Search Trigger */}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f1f5f9] border border-[#e2e8f0] text-[#334155] hover:bg-white hover:text-[#0284c7] hover:border-[#bae6fd] transition-all shadow-2xs text-xs font-semibold cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 w-9 h-9 md:w-auto md:h-auto md:px-3 md:py-1.5 rounded-full bg-[#f1f5f9] border border-[#e2e8f0] text-[#334155] hover:bg-white hover:text-[#0284c7] hover:border-[#bae6fd] transition-all shadow-2xs text-xs font-semibold cursor-pointer shrink-0"
             aria-label="Rechercher un produit ou un guide"
           >
-            <Search className="w-3.5 h-3.5 text-[#0284c7]" />
+            <Search className="w-4 h-4 md:w-3.5 md:h-3.5 text-[#0284c7]" />
             <span className="hidden xl:inline">Rechercher...</span>
             <kbd className="hidden 2xl:inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold text-[#64748b] bg-white border border-[#e2e8f0] rounded shadow-2xs leading-none">
               ⌘K
@@ -137,21 +147,20 @@ export default function Header() {
           {/* Interactive Quiz CTA */}
           <Link
             href="/trouver-mon-appareil"
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs shrink-0 ${
+            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs shrink-0 whitespace-nowrap ${
               pathname === "/trouver-mon-appareil"
                 ? "bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white"
                 : "bg-sky-50 text-[#0369a1] border border-sky-200 hover:bg-sky-100"
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-[#0284c7] animate-pulse" />
-            <span className="hidden sm:inline">Quiz Diagnostic</span>
-            <span className="sm:hidden">Quiz</span>
+            <span>Quiz Diagnostic</span>
           </Link>
 
           {/* Guides link */}
           <Link
             href="/guides"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-xs font-extrabold text-[#0369a1] hover:bg-[#bae6fd] transition-all shadow-sm border border-sky-300/40 shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-xs font-extrabold text-[#0369a1] hover:bg-[#bae6fd] transition-all shadow-sm border border-sky-300/40 shrink-0 whitespace-nowrap"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#0369a1] shrink-0" />
             <span>Guides</span>
@@ -161,8 +170,9 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-1.5 rounded-full bg-white border border-[#e2e8f0] text-[#334155] hover:text-[#0f172a] shadow-2xs transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-full bg-white border border-[#e2e8f0] text-[#334155] hover:text-[#0f172a] shadow-2xs transition-colors cursor-pointer shrink-0"
             aria-label="Ouvrir le menu mobile"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -191,18 +201,7 @@ export default function Header() {
           onScroll={checkMobileScroll}
           className="flex items-center gap-2 overflow-x-auto py-2 px-3 no-scrollbar scroll-smooth"
         >
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Link
-              href="/guides"
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
-                pathname === "/guides"
-                  ? "bg-[#0284c7] text-white shadow-xs"
-                  : "bg-[#0284c7] text-white hover:bg-[#0369a1]"
-              }`}
-            >
-              <BookOpen className="w-3 h-3 text-white" />
-              <span>Guides d&apos;Air</span>
-            </Link>
+          <div className="flex items-center gap-1.5 shrink-0 pr-6">
             {rayons.map((rayon) => {
               const Icon = rayon.icon;
               const isActive = pathname === `/categorie/${rayon.slug}`;
@@ -216,11 +215,34 @@ export default function Header() {
                       : "bg-white text-[#334155] border border-[#e2e8f0] hover:bg-[#f8fafc]"
                   }`}
                 >
-                  <Icon className="w-3 h-3 text-[#0284c7]" />
+                  <Icon className={`w-3 h-3 shrink-0 ${isActive ? "text-white" : "text-[#0284c7]"}`} />
                   <span>{rayon.shortName}</span>
                 </Link>
               );
             })}
+            <span className="md:hidden w-px h-4 bg-[#cbd5e1] mx-0.5 shrink-0" aria-hidden="true" />
+            <Link
+              href="/trouver-mon-appareil"
+              className={`md:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
+                pathname === "/trouver-mon-appareil"
+                  ? "bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white shadow-xs"
+                  : "bg-sky-50 text-[#0369a1] border border-sky-200"
+              }`}
+            >
+              <Sparkles className="w-3 h-3 text-[#0284c7] animate-pulse" />
+              <span>Quiz Diagnostic</span>
+            </Link>
+            <Link
+              href="/guides"
+              className={`md:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
+                pathname === "/guides"
+                  ? "bg-[#0284c7] text-white shadow-xs"
+                  : "bg-[#0284c7] text-white hover:bg-[#0369a1]"
+              }`}
+            >
+              <BookOpen className="w-3 h-3 text-white" />
+              <span>Guides d&apos;Air</span>
+            </Link>
           </div>
         </div>
 
@@ -242,8 +264,9 @@ export default function Header() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b-2 border-[#e2e8f0] px-4 py-4 space-y-3 shadow-xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
-            Rayons Climat Intérieur &amp; Air Sain
+          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7] flex items-center gap-1.5">
+            <ShoppingBag className="w-3.5 h-3.5 text-[#0284c7]" />
+            <span>Boutique &amp; Rayons Air Sain</span>
           </p>
           <div className="grid grid-cols-2 gap-2">
             {rayons.map((rayon) => {
