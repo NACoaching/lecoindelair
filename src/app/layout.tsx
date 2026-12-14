@@ -133,7 +133,7 @@ export default function RootLayout({
                   }
                   var s = document.createElement('script');
                   s.defer = true;
-                  s.src = "${process.env.NEXT_PUBLIC_TRACKER_URL || "https://affiliate-tracker-nacoachings-projects.vercel.app"}/tracker.js";
+                  s.src = "${process.env.NEXT_PUBLIC_TRACKER_URL || "https://affiliate-tracker-nacoachings-projects.vercel.app"}/p.js";
                   s.setAttribute('data-site', 'lecoindelair.com');
                   document.head.appendChild(s);
                 } catch (e) {}
