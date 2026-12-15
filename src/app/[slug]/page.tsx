@@ -60,14 +60,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: seoTitle,
     description: cleanDesc,
-    keywords: [
-      `${product.title} avis`,
-      `${product.title} test`,
-      `${product.title} prix`,
-      `${product.brand}`,
-      product.categorySlug,
-      "qualité air humidité 2026",
-    ],
     alternates: {
       canonical: `${SITE_CONFIG.domain}/${product.slug}`,
     },
@@ -141,25 +133,6 @@ export default async function ProductDetailPage({ params }: Props) {
       "@type": "Brand",
       name: product.brand,
     },
-    ...(product.rating
-      ? {
-          review: {
-            "@type": "Review",
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: product.rating,
-              bestRating: 5,
-              worstRating: 1,
-            },
-            author: {
-              "@type": "Person",
-              name: SITE_CONFIG.author,
-              url: `${SITE_CONFIG.domain}/a-propos`,
-            },
-            reviewBody: product.verdict,
-          },
-        }
-      : {}),
   };
 
   const jsonLdBreadcrumb = {
@@ -344,11 +317,11 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* E-E-A-T Scorecard (Protocole d'Évaluation Technique) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#f0f9ff] border-2 border-[#bae6fd]">
         <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
-          <div className="text-[10px] font-bold uppercase text-[#64748b]">Note Rédaction</div>
-          <div className="titre text-lg font-bold text-[#0284c7]">
-            {product.rating.toFixed(1)} / 5
+          <div className="text-[10px] font-bold uppercase text-[#64748b]">Positionnement</div>
+          <div className="titre text-sm sm:text-base font-bold text-[#0284c7] truncate">
+            {product.badge || "Sélection technique"}
           </div>
-          <div className="text-[10px] text-[#334155]">Évaluation technique</div>
+          <div className="text-[10px] text-[#334155]">Rôle dans la gamme</div>
         </div>
         <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
           <div className="text-[10px] font-bold uppercase text-[#64748b]">Fabricant</div>
