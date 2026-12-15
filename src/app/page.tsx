@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -20,6 +21,12 @@ import { SITE_CONFIG } from "@/config/site";
 import ProductCard from "@/components/ProductCard";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import CraftDoodles from "@/components/CraftDoodles";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: null,
+  },
+};
 
 export default function HomePage() {
   const getCategoryIcon = (iconName: string) => {
@@ -155,6 +162,7 @@ export default function HomePage() {
 
   return (
     <div className="relative space-y-8 sm:space-y-12 pb-20 craft-dot-pattern overflow-x-hidden">
+      <link rel="canonical" href={`${SITE_CONFIG.domain}/`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHome) }}
