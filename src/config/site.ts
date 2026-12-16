@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   foundingYear: 2026,
 
   // Contact & Support
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact.nacoaching@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@lecoindelair.com",
 
   // Programme Partenaires Amazon
   amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG || "lecoindelair-21",
