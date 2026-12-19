@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   title: "Mentions Légales, RGPD & Contact",
   description:
     "Informations légales, politique de confidentialité RGPD, contact éditeur et transparence affiliation Amazon de Le Coin de l'Air.",
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: `${SITE_CONFIG.domain}/mentions-legales`,
   },
@@ -51,7 +55,14 @@ export default function MentionsLegalesPage() {
         <section id="contact">
           <h2 className="titre text-lg font-bold text-[#0f172a] mb-2">1. Éditeur du site &amp; Contact</h2>
           <p>
-            Le site <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}) est un média indépendant d&apos;information, de diagnostic et de guides d&apos;achat sur le climat intérieur et l&apos;assainissement de l&apos;habitat, édité par {SITE_CONFIG.publisher}.
+            Le site <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}) est un média indépendant d&apos;information, de diagnostic et de guides d&apos;achat sur le climat intérieur et l&apos;assainissement de l&apos;habitat, édité par <strong>Nolwen Albanesi – Entrepreneur Individuel (EI)</strong>.
+          </p>
+          <p className="mt-2">
+            Directeur de publication : Nolwen Albanesi<br />
+            SIRET : 991 351 032 00024 (SIREN : 991 351 032)<br />
+            Domiciliation : 63500 Orbeil, France<br />
+            Contact : <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-[#0284c7] font-semibold hover:underline">{SITE_CONFIG.contactEmail}</a> — ou via la{" "}
+            <Link href="/contact" className="text-[#0284c7] font-semibold hover:underline">page Contact</Link>.
           </p>
           <ContactForm defaultEmail={SITE_CONFIG.contactEmail} />
         </section>
