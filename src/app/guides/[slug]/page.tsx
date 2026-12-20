@@ -376,36 +376,44 @@ export default async function GuideDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* Transparence & Affiliation placé discrètement en bas */}
-      <AffiliateDisclaimer />
+      {/* Transparence & Affiliation (uniquement sur les guides contenant des produits affiliés) */}
+      {(featuredProducts.length > 0 || starProduct) && <AffiliateDisclaimer />}
 
-            {/* Signature Éditoriale & Charte E-E-A-T */}
+      {/* Signature Éditoriale & Charte E-E-A-T */}
       <section className="rounded-3xl p-6 sm:p-8 bg-white border-2 border-slate-200/90 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-lg shrink-0">
-              DM
+            <div className="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284c7] flex items-center justify-center font-black text-lg shrink-0">
+              NA
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-slate-900">{SITE_CONFIG.author}</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  ✓ Rédaction Certifiée
+                  Éditeur indépendant (EI)
                 </span>
               </div>
-              <p className="text-xs text-slate-500 font-medium">{(SITE_CONFIG as any).authorRole || "Rédacteur Spécialiste"}</p>
+              <p className="text-xs text-slate-500 font-medium">{SITE_CONFIG.authorRole}</p>
             </div>
           </div>
           <Link
             href="/a-propos"
-            className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 self-start sm:self-auto"
+            className="text-xs font-bold text-[#0284c7] hover:underline flex items-center gap-1 self-start sm:self-auto"
           >
-            <span>Notre méthodologie de test</span>
+            <span>Notre démarche éditoriale</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <strong>Engagement d&apos;indépendance :</strong> Aucun fabricant ne rémunère nos sélections ni n&apos;influence nos verdicts. Chaque recommandation découle d&apos;une analyse rigoureuse des caractéristiques réelles, des retours d&apos;utilisateurs vérifiés et de tests en situation.
+          {featuredProducts.length > 0 || starProduct ? (
+            <>
+              <strong>Méthode d&apos;analyse :</strong> Aucun fabricant ne rémunère nos sélections ni n&apos;influence nos verdicts. Chaque recommandation s&apos;appuie sur l&apos;analyse des fiches constructeurs (capacité réelle en L/24h, technologie compresseur ou adsorption, niveau sonore en dB, consommation électrique) et la synthèse des retours d&apos;utilisateurs. Liens d&apos;affiliation transparents (sans surcoût).
+            </>
+          ) : (
+            <>
+              <strong>Guide 100 % éditorial (sans lien affilié) :</strong> Ce dossier technique est publié à titre purement informatif par {SITE_CONFIG.author} (EI, SIRET 991 351 032 00024).
+            </>
+          )}
         </p>
       </section>
 

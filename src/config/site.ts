@@ -8,13 +8,14 @@ export const SITE_CONFIG = {
   domain: "https://lecoindelair.com",
   tagline: "Le Guide Climat Intérieur, Déshumidificateurs & Air Sain 2026",
   shortDescription:
-    "Guides d'achat indépendants, comparatifs précis et bancs d'essai pour assainir votre maison : déshumidificateurs à compresseur et adsorption, hygromètres connectés, séchoirs à linge, traitements anti-moisissures et purificateurs d'air HEPA.",
+    "Guides techniques indépendants et comparatifs d'équipement pour assainir votre maison : déshumidificateurs à compresseur et adsorption, hygromètres connectés, séchoirs à linge, traitements anti-moisissures et purificateurs d'air HEPA.",
 
-  // Identité éditoriale (E-E-A-T)
-  author: "David Mercier",
-  authorRole: "Spécialiste Climat Intérieur & Assainissement Habitat",
-  authorBio: "Technicien en environnement intérieur et assainissement de l'habitat depuis plus de 8 ans. David teste et compare déshumidificateurs, sondes hygrométriques et purificateurs pour assainir durablement la maison sans surconsommation.",
-  publisher: "Le Coin de l'Air Média",
+  // Identité éditoriale réelle & vérifiable (E-E-A-T)
+  author: "Nolwen Albanesi",
+  authorRole: "Éditeur indépendant (EI) — Le Coin de l'Air",
+  authorBio:
+    "Éditeur indépendant du Coin de l'Air (EI, SIRET 991 351 032 00024). J'analyse les fiches constructeurs, les courbes d'extraction en conditions réelles (18–20 °C et caves froides), le niveau sonore (dB) et le coût électrique sur 3 ans pour aider chacun à choisir un équipement adapté sans surconsommation.",
+  publisher: "Le Coin de l'Air",
   foundingYear: 2026,
 
   // Contact & Support

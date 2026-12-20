@@ -20,16 +20,16 @@ import { categories } from "@/lib/data";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 
 export const metadata: Metadata = {
-  title: "À Propos & Méthodologie Climat Intérieur",
+  title: "À Propos & Démarche Éditoriale",
   description:
-    "Découvrez Le Coin de l'Air, notre protocole d'essai des déshumidificateurs et nos 4 critères indépendants pour assainir durablement l'habitat.",
+    "Découvrez Le Coin de l'Air (édité par Nolwen Albanesi, EI), notre méthode d'analyse technique des déshumidificateurs et nos 4 critères indépendants.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/a-propos`,
   },
   openGraph: {
-    title: `À Propos & Méthodologie Climat Intérieur | ${SITE_CONFIG.name}`,
+    title: `À Propos & Démarche Éditoriale | ${SITE_CONFIG.name}`,
     description:
-      "Découvrez Le Coin de l'Air, notre protocole d'essai des déshumidificateurs et nos 4 critères indépendants pour assainir durablement l'habitat.",
+      "Découvrez Le Coin de l'Air (édité par Nolwen Albanesi, EI), notre méthode d'analyse technique des déshumidificateurs et nos 4 critères indépendants.",
     url: `${SITE_CONFIG.domain}/a-propos`,
     siteName: SITE_CONFIG.name,
     type: "website",
@@ -85,6 +85,11 @@ export default function AProposPage() {
       logo: `${SITE_CONFIG.domain}/icon-512.png`,
       description: SITE_CONFIG.shortDescription,
       foundingDate: `${SITE_CONFIG.foundingYear}`,
+      founder: {
+        "@type": "Person",
+        name: SITE_CONFIG.author,
+        jobTitle: SITE_CONFIG.authorRole,
+      },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
@@ -184,21 +189,47 @@ export default function AProposPage() {
           </div>
         </div>
 
-        {/* Carte Identité Éditoriale E-E-A-T */}
+        {/* Transparence sur la méthode & l'usage d'outils d'assistance */}
+        <div className="craft-card rounded-[2rem] p-6 sm:p-10 space-y-4 text-sm text-[#334155] leading-relaxed">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284c7]">
+            Méthode Éditoriale &amp; Transparence IA
+          </span>
+          <h2 className="titre text-2xl font-bold text-[#0f172a]">
+            Comment nos dossiers sont rédigés et vérifiés
+          </h2>
+          <p>
+            <strong>Le Coin de l&apos;Air</strong> ne prétend pas disposer d&apos;un laboratoire climatique ni réaliser de mesures acoustiques en chambre anéchoïque sur chaque modèle du marché. Notre travail repose sur une <strong>analyse technique documentaire rigoureuse</strong> : vérification des fiches constructeurs (capacité réelle à 20 °C / 60 % HR vs 30 °C / 80 % HR, puissance électrique en watts, niveau sonore minimal en dB, coût annuel des filtres HEPA), physique du point de rosée et synthèse des retours d&apos;usage long terme.
+          </p>
+          <p>
+            Pour structurer nos comparatifs, mettre en forme les tableaux de consommation et vérifier la cohérence des données entre nos guides, l&apos;éditeur s&apos;appuie ponctuellement sur des <strong>outils d&apos;assistance éditoriale et d&apos;IA</strong>. Chaque dossier est ensuite relu, contrôlé et assumé sous la responsabilité de l&apos;éditeur : aucune note inventée, aucun faux avis client, aucun prix Amazon figé et aucune promesse médicale ou thérapeutique n&apos;est publiée sur le site.
+          </p>
+        </div>
+
+        {/* Carte Identité Éditoriale Réelle & Vérifiable */}
         <div className="craft-card rounded-[2rem] p-6 sm:p-10 border-2 border-[#bae6fd] bg-gradient-to-br from-white to-[#f0f9ff]">
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#0369a1] to-[#0284c7] flex items-center justify-center text-white shrink-0 shadow-md">
-              <Wind className="w-10 h-10 text-white" />
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#0369a1] to-[#0284c7] flex items-center justify-center text-white text-2xl font-black shrink-0 shadow-md">
+              NA
             </div>
             <div className="space-y-2 text-center sm:text-left">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284c7] px-2.5 py-0.5 rounded-full bg-white border border-[#bae6fd]">
                 {SITE_CONFIG.authorRole}
               </span>
-              <h3 className="titre text-2xl font-bold text-[#0f172a]">
+              <h2 className="titre text-2xl font-bold text-[#0f172a]">
                 {SITE_CONFIG.author}
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
                 {SITE_CONFIG.authorBio}
+              </p>
+              <p className="text-xs text-[#64748b] pt-1">
+                Entreprise Individuelle (EI) · SIRET <strong>991 351 032 00024</strong> · 63500 Orbeil, France ·{" "}
+                <Link href="/contact" className="text-[#0284c7] font-semibold hover:underline">
+                  Contacter l&apos;éditeur
+                </Link>{" "}
+                ·{" "}
+                <Link href="/mentions-legales" className="text-[#0284c7] font-semibold hover:underline">
+                  Mentions légales
+                </Link>
               </p>
             </div>
           </div>

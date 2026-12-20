@@ -122,7 +122,7 @@ export default function Footer() {
             <strong className="text-slate-200">Déclaration d&apos;Affiliation Amazon :</strong> En tant que Partenaire Amazon, {SITE_CONFIG.name} réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la disponibilité des articles sont ceux constatés sur Amazon.fr au moment de votre visite.
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 text-slate-500 text-[11px]">
-            <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. Tous droits réservés.</p>
+            <p>© {SITE_CONFIG.foundingYear} {SITE_CONFIG.name}. Tous droits réservés.</p>
             <p className="flex items-center gap-1">
               Conçu pour un intérieur sain, sec et respirable <Wind className="w-3.5 h-3.5 text-[#38bdf8] inline" />
             </p>

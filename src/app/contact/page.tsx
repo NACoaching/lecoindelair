@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Le Coin de l'Air",
+  title: "Contact",
   description: `Signalez une évolution de fiche technique sur un déshumidificateur ou posez une question éditoriale à Nolwen Albanesi (${SITE_CONFIG.name}).`,
   alternates: {
     canonical: `${SITE_CONFIG.domain}/contact`,

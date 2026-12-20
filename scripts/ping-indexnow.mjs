@@ -7,11 +7,9 @@ const __dirname = path.dirname(__filename);
 
 async function pingIndexNow() {
   try {
-    const productsPath = path.join(__dirname, '../src/data/products.json');
     const categoriesPath = path.join(__dirname, '../src/data/categories.json');
     const guidesPath = path.join(__dirname, '../src/data/guides.json');
 
-    const products = JSON.parse(fs.readFileSync(productsPath, 'utf8'));
     const categories = JSON.parse(fs.readFileSync(categoriesPath, 'utf8'));
     const guides = JSON.parse(fs.readFileSync(guidesPath, 'utf8'));
 
@@ -20,13 +18,13 @@ async function pingIndexNow() {
     const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`;
     const baseUrl = `https://${HOST}`;
 
+    // Soumission uniquement des URLs indexables présentes dans sitemap.xml
     const urls = [
-      baseUrl,
+      `${baseUrl}/`,
       `${baseUrl}/guides`,
       `${baseUrl}/trouver-mon-appareil`,
       `${baseUrl}/a-propos`,
-      `${baseUrl}/mentions-legales`,
-      ...products.map((p) => `${baseUrl}/${p.slug}`),
+      `${baseUrl}/contact`,
       ...guides.map((g) => `${baseUrl}/guides/${g.slug}`),
       ...categories.map((c) => `${baseUrl}/categorie/${c.slug}`),
     ];

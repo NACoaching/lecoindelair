@@ -15,8 +15,9 @@ export async function GET() {
   output += `- [Accueil](${SITE_CONFIG.domain}) : Sélection et comparatifs climat intérieur & air sain.\n`;
   output += `- [Quiz Diagnostic](${SITE_CONFIG.domain}/trouver-mon-appareil) : Outil interactif en 4 questions pour choisir son appareil.\n`;
   output += `- [Guides & Comparatifs](${SITE_CONFIG.domain}/guides) : Tous nos dossiers techniques (${guides.length} guides).\n`;
-  output += `- [À Propos & Méthodologie](${SITE_CONFIG.domain}/a-propos) : Protocole de test indépendant par ${SITE_CONFIG.author}.\n`;
-  output += `- [Mentions Légales & RGPD](${SITE_CONFIG.domain}/mentions-legales) : Transparence affiliation et confidentialité.\n\n`;
+  output += `- [À Propos & Méthodologie](${SITE_CONFIG.domain}/a-propos) : Démarche éditoriale indépendante par ${SITE_CONFIG.author} (EI).\n`;
+  output += `- [Contact](${SITE_CONFIG.domain}/contact) : Contacter l'éditeur ou signaler une mise à jour technique.\n`;
+  output += `- [Mentions Légales & RGPD](${SITE_CONFIG.domain}/mentions-legales) : Identité légale EI, transparence affiliation et confidentialité.\n\n`;
 
   output += `## Rayons Thématiques (${categories.length} catégories)\n`;
   categories.forEach((cat) => {

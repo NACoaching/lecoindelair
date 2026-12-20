@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import {
-  Star,
   Check,
   X,
   Shield,
@@ -51,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : truncateMeta(product.title, maxNameLen);
   const seoTitle = `${shortName}${suffix}`;
 
-  const rawDesc = `${product.title} (${product.brand}) : banc d'essai, points forts, fiche technique et budget indicatif (${product.priceIndication}).`;
+  const rawDesc = `${product.title} (${product.brand}) : analyse technique, points forts, fiche détaillée et budget indicatif (${product.priceIndication}).`;
   const cleanDesc = truncateMeta(rawDesc, 158);
   const ogImg = product.imageUrl.startsWith("http")
     ? product.imageUrl
@@ -83,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [ogImg],
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   };
@@ -113,27 +112,6 @@ export default async function ProductDetailPage({ params }: Props) {
   // Category information
   const category = getCategoryBySlug(product.categorySlug);
   const categoryName = category?.name || product.categorySlug;
-
-  // Identifiant SKU (max 50 caractères)
-  const rawSku = (product.amazonAsin || product.id || product.slug || "SKU").trim();
-  const safeSku = rawSku.length > 50 ? rawSku.slice(0, 50).replace(/-+$/, "") : rawSku;
-
-  // JSON-LD Structured Data (Google Product Reviews Compliant)
-  const jsonLdProduct = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    image: product.imageUrl.startsWith("http")
-      ? product.imageUrl
-      : `${SITE_CONFIG.domain}${product.imageUrl}`,
-    description: product.description,
-    sku: safeSku,
-    mpn: safeSku,
-    brand: {
-      "@type": "Brand",
-      name: product.brand,
-    },
-  };
 
   const jsonLdBreadcrumb = {
     "@context": "https://schema.org",
@@ -182,11 +160,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-24 md:pb-8 space-y-8">
-      {/* JSON-LD Rich Snippets */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProduct) }}
-      />
+      {/* JSON-LD BreadcrumbList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
@@ -336,7 +310,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="text-center p-3 rounded-2xl bg-white border border-[#e0f2fe]">
           <div className="text-[10px] font-bold uppercase text-[#64748b]">Indépendance</div>
           <div className="titre text-lg font-bold text-emerald-700">100%</div>
-          <div className="text-[10px] text-[#334155]">Banc d&apos;essai libre</div>
+          <div className="text-[10px] text-[#334155]">Sélection indépendante</div>
         </div>
       </div>
 
@@ -396,7 +370,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <div>
               <div className="text-xs text-[#9c8a80]">Prix indicatif :</div>
               <div className="titre text-base font-bold text-[#3d2f2a]">
-                Consulter les tarifs et les stocks sur Amazon
+                Consulter le prix, la disponibilité et la livraison sur Amazon.fr
               </div>
             </div>
             <AmazonButton url={product.affiliateUrl} size="lg" />
