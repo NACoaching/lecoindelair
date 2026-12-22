@@ -115,38 +115,36 @@
   {
     "id": "pro-breeze-mini-deshumidificateur-peltier-1500ml",
     "slug": "pro-breeze-mini-deshumidificateur-peltier-1500ml",
-    "title": "Pro Breeze Mini Déshumidificateur d'Air Compact 1500ml (Effet Peltier)",
-    "brand": "Pro Breeze",
+    "title": "PIAZCEW Mini Déshumidificateur d'Air Électrique 1500ml (Minuterie 12h & Dégivrage Auto)",
+    "brand": "PIAZCEW",
     "categorySlug": "deshumidificateurs-air",
     "subCategory": "compacts-peltier",
     "subCategoryLabel": "Compacts & Placards",
     "badge": "Idéal Placards & Petites Pièces d'Eau",
-    "tagline": "Technologie Peltier thermoélectrique sans compresseur : zéro vibration, consommation dérisoire (40W) et arrêt automatique.",
-    "description": "Le mini déshumidificateur Pro Breeze 1500ml est conçu spécifiquement pour les zones confinées où un appareil standard serait trop encombrant ou surdimensionné. Installé dans un dressing, un placard à vêtements, un meuble sous évier ou une salle de bain borgne de moins de 10 m², il extrait délicatement 500 ml d'eau par jour sans aucun bruit mécanique de compresseur. Dès que le réservoir est plein, une LED s'allume et l'appareil s'arrête automatiquement.",
+    "tagline": "Mini déshumidificateur électrique 1500 ml ultra silencieux : minuterie 12h, arrêt automatique et dégivrage auto.",
+    "description": "Le mini déshumidificateur électrique PIAZCEW 1500 ml est conçu pour les petits espaces où un modèle à compresseur serait trop encombrant : dressing, placard, salle de bain ou petite chambre. Il combine un réservoir transparent de 1500 ml avec arrêt automatique dès que le bac est plein, une minuterie programmable 12 heures, une fonction de dégivrage automatique et un éclairage d'ambiance LED 7 couleurs désactivable.",
     "priceRange": "€",
-    "priceIndication": "Autour de 49 €",
-    "rating": 4.5,
-    "reviewCount": 3120,
-    "amazonAsin": "B01DC50K7G",
-    "affiliateUrl": "https://link.amazon/B0d6AfRcr",
+    "priceIndication": "Entre 45 € et 55 €",
+    "amazonAsin": "B0gYE1a4o",
+    "affiliateUrl": "https://link.amazon/B0gYE1a4o",
     "imageUrl": "/products/pro-breeze-mini-deshumidificateur-peltier-1500ml.webp",
     "pros": [
-      "Ultra-compact (format boîte à chaussures) facile à glisser sur une étagère",
-      "Consommation électrique minimale de 40 Watts",
-      "Silencieux et sans vibrations mécaniques"
+      "Format compact 1500 ml facile à placer dans une salle de bain, un dressing ou une chambre",
+      "Minuterie 12h, dégivrage automatique et arrêt automatique bac plein",
+      "Fonctionnement ultra silencieux avec éclairage LED 7 couleurs"
     ],
     "cons": [
-      "Débit de 500 ml/jour strictement réservé aux petits volumes (< 15 m³)"
+      "Capacité pensée pour les petits volumes (salle d'eau, dressing, petite chambre) plutôt qu'un grand salon"
     ],
     "features": {
-      "Technologie": "Effet Peltier thermoélectrique",
-      "Réservoir": "1500 ml amovible avec flotteur de sécurité",
-      "Consommation": "40 W",
-      "Poids": "1,8 kg"
+      "Réservoir": "1500 ml avec arrêt automatique",
+      "Programmation": "Minuterie 12 heures",
+      "Fonctions": "Dégivrage automatique + éclairage LED 7 couleurs",
+      "Usage": "Portable, ultra silencieux (salle de bain, chambre, maison)"
     },
-    "targetAudience": "Personnes confrontées à des moisissures sur les vêtements dans un dressing, une penderie ou une petite salle d'eau sans fenêtre.",
-    "verdict": "La solution d'appoint par excellence pour sauver ses vêtements du moisi sans encombrer sa penderie.",
-    "updatedAt": "2026-11-20"
+    "targetAudience": "Personnes confrontées à l'humidité dans un dressing, une petite salle de bain ou une chambre sans vouloir l'encombrement d'un gros compresseur.",
+    "verdict": "Un mini déshumidificateur électrique 1500 ml bien équipé (minuterie 12h, dégivrage auto, arrêt automatique) à budget maîtrisé.",
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "rowenta-intense-dry-compact-dh4212f0",
