@@ -240,7 +240,14 @@ export default async function GuideDetailPage({ params }: Props) {
           </span>
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Mis à jour en 2026</span>
+            <span>
+              Mis à jour le{" "}
+              {new Date(guide.updatedAt || guide.publishedAt).toLocaleDateString("fr-FR", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
           </span>
         </div>
 
@@ -351,7 +358,9 @@ export default async function GuideDetailPage({ params }: Props) {
               >
                 <div>
                   <span className="text-[11px] font-bold text-[#e05238] uppercase tracking-wider block mb-1">
-                    Guide d&apos;Achat
+                    {sib.featuredProductSlugs && sib.featuredProductSlugs.length > 0
+                      ? "Guide d\u0027Achat"
+                      : "Dossier Technique"}
                   </span>
                   <h3 className="titre font-bold text-base text-[#241b16] group-hover:text-[#e05238] transition-colors leading-snug mb-2">
                     <Link href={`/guides/${sib.slug}`}>{sib.title}</Link>
@@ -388,7 +397,12 @@ export default async function GuideDetailPage({ params }: Props) {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold text-slate-900">{SITE_CONFIG.author}</span>
+                <Link
+                  href="/a-propos"
+                  className="text-sm font-bold text-slate-900 hover:text-[#0284c7] transition-colors"
+                >
+                  {SITE_CONFIG.author}
+                </Link>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Éditeur indépendant (EI)
                 </span>

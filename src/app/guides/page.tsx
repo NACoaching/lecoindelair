@@ -208,7 +208,9 @@ export default function GuidesPage() {
               <div className="p-6 pt-0">
                 <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-between">
                   <span className="text-[11px] text-[#64748b] font-semibold">
-                    {guide.featuredProductSlugs?.length || 0} modèles analysés
+                    {guide.featuredProductSlugs && guide.featuredProductSlugs.length > 0
+                      ? `${guide.featuredProductSlugs.length} modèles analysés`
+                      : "Dossier 100 % éditorial"}
                   </span>
                   <Link
                     href={`/guides/${guide.slug}`}
